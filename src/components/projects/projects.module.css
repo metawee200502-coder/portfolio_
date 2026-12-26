@@ -27,8 +27,8 @@
 .listText { display: grid; gap: 0.7rem; align-content: center; }
 
 .detailHead h1 { max-width: 12em; }
-.cover figcaption, .note { color: var(--silver); font-size: 0.9rem; margin-top: 1rem; }
-.cover > img { width: 100%; border: 1px solid var(--line); border-radius: 6px; max-height: 48rem; object-fit: cover; object-position: 50% 40%; }
+.note { color: var(--silver); font-size: 0.9rem; margin-top: 1rem; }
+.cover > img { width: 100%; border: 1px solid var(--line); border-radius: 6px; max-height: 50rem; object-fit: cover; object-position: 50% 40%; }
 .overview, .twoCol { display: grid; gap: 2.5rem clamp(2rem, 7vw, 7rem); }
 .overviewText { margin-top: 1.75rem; font-size: 1.1rem; }
 .overviewText .note { margin-top: 0; }
@@ -83,7 +83,7 @@
   .twoCol { grid-template-columns: 1fr 1.9fr; }
   .shots[data-kind="wide"] { grid-template-columns: 1fr 1fr; }
   .shots[data-kind="wide"] figure:first-child { grid-column: 1 / -1; }
-  .shots[data-kind="wide"]:has(figure:nth-child(4)) figure:last-child { grid-column: 1 / -1; }
+  .shots[data-kind="wide"] figure:last-child:nth-child(even) { grid-column: 1 / -1; }
   .shots figure[data-kind="phone"] { width: 13.5rem; }
 }
 @media (max-width: 39.99rem) {

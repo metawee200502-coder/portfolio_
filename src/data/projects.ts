@@ -26,7 +26,7 @@ export type Project = {
   features: FeatureGroup[];
   ai?: { note: string; items: { name: string; body: string }[] };
   scopeNote?: string;
-  cover: { src: string; alt: string; illustration?: boolean };
+  cover: { src: string; alt: string };
   /** Wide image for the Works archive list. Needed when the cover is a phone screen. */
   thumbnail?: string;
   gallery: { title?: string; images: ProjectImage[] }[];
@@ -274,9 +274,20 @@ export const projects: Project[] = [
     stackTitle: "Tools",
     stack: [{ items: ["Canva"] }],
     mainTech: ["Canva"],
-    features: [{ title: "Concept scope", items: ["Accommodation booking", "Activity booking"] }],
-    cover: { src: wide("window-hotel-booking"), alt: "", illustration: true },
-    gallery: [],
+    features: [{ title: "Concept scope", items: ["Accommodation booking", "Activity booking", "Restaurant table reservation", "Souvenir shop"] }],
+    cover: { src: wide("hotel-booking-home"), alt: "Home page of the booking website concept for The Scenery Vintage Farm" },
+    gallery: [
+      {
+        images: [
+          { src: wide("hotel-booking-rooms"), alt: "Room booking page with check-in and check-out dates above the villas", caption: "Rooms", kind: "wide" },
+          { src: wide("hotel-booking-guest"), alt: "First of three booking steps, with a guest form next to the selected villa", caption: "Booking step 1, guest details", kind: "wide" },
+          { src: wide("hotel-booking-table"), alt: "Restaurant reservation with date, time slot and a table picker", caption: "Table reservation", kind: "wide" },
+          { src: wide("hotel-booking-tickets"), alt: "Three combo tickets in sizes M, L and XL with prices and activities", caption: "Combo tickets", kind: "wide" },
+          { src: wide("hotel-booking-login"), alt: "Login page over a photo of the farm restaurant", caption: "Login", kind: "wide" },
+        ],
+      },
+    ],
+    galleryNote: "Screens from the Canva design. This is a student concept for The Scenery Vintage Farm, not its official website. The interface is in Thai.",
     links: [{ kind: "canva", href: "https://canva.link/ynqlt28ak70dm9d" }],
   },
   {
@@ -297,8 +308,17 @@ export const projects: Project[] = [
     stack: [{ items: ["WordPress", "Google Forms", "Canva"] }],
     mainTech: ["WordPress", "Google Forms", "Canva"],
     features: [{ title: "Project scope", items: ["Clinic website", "Customer data collection and analysis", "Dashboard", "Promotional video"] }],
-    cover: { src: wide("window-healthcare-clinic"), alt: "", illustration: true },
-    gallery: [],
+    cover: { src: wide("healthcare-clinic-overview"), alt: "Clinic dashboard with charts of customer gender, age, travel, visit frequency and visit times" },
+    gallery: [
+      {
+        images: [
+          { src: wide("healthcare-clinic-services"), alt: "Charts of the most chosen services and the channels customers heard about the clinic from", caption: "Services and channels", kind: "wide" },
+          { src: wide("healthcare-clinic-skin"), alt: "Charts of the skin treatments customers chose", caption: "Skin treatments", kind: "wide" },
+          { src: wide("healthcare-clinic-satisfaction"), alt: "Customer satisfaction charts with an overall score of 4.66", caption: "Customer satisfaction", kind: "wide" },
+        ],
+      },
+    ],
+    galleryNote: "Selected pages from the nine-page dashboard designed in Canva, from a survey of 100 customers. The dashboard is in Thai.",
     links: [{ kind: "canva", href: "https://canva.link/wioc2g79lwfzmgg" }],
   },
 ];

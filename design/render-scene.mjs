@@ -17,8 +17,8 @@ const shot = async (html, width, height, file, type) => {
   await page.screenshot({ path: file, type, ...(type === "jpeg" ? { quality: 88 } : {}) }); await page.close();
 };
 await shot(scene(), 2400, 1350, path.join(out, "hotel.png"), "png");
-// Close-ups of three windows, used as cover illustrations for projects without screenshots.
-for (const [name, i] of [["sut-findback", 4], ["hotel-booking", 5], ["healthcare-clinic", 6]]) {
+// Close-up of one window, used on the home page.
+for (const [name, i] of [["hotel-booking", 5]]) {
   const w = windows[i], cx = ((w.left + w.width / 2) / 100) * 2400, cy = ((w.top + w.height / 2) / 100) * 1350;
   const svg = scene({ lights: true }).replace('viewBox="0 0 2400 1350" width="2400" height="1350"', `viewBox="${cx - 210} ${cy - 131} 420 262.5" width="1440" height="900"`);
   await shot(svg, 1440, 900, path.join(out, `window-${name}.png`), "png");

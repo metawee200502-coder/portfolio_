@@ -41,9 +41,6 @@ export function ProjectDetail({ project }: { project: Project }) {
         ) : (
           <Image src={project.cover.src} alt={project.cover.alt} width={1440} height={900} sizes="(max-width: 90rem) 100vw, 1280px" preload />
         )}
-        {project.cover.illustration && (
-          <figcaption>Illustration for this site. The project itself is shown in the {project.links[0].kind === "figma" ? "Figma file" : "Canva presentation"}.</figcaption>
-        )}
       </figure>
 
       <section className="section" aria-labelledby="overview">

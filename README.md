@@ -40,7 +40,7 @@ npx serve out      # preview the finished site
 
 Phone screens go in `public/images/phone/` as `name.webp`, 560px wide. Wide screens go in `public/images/wide/` as `name.webp` (1440px) with a second copy named `name-720.webp` (720px). Then list them in the project's `gallery`.
 
-Hotel & Activity Booking and Healthcare Clinic use an illustration as their cover until real screens are added. To replace one, set its `cover` and remove `illustration: true`. If the new cover is a phone screen, also set `thumbnail` to a wide image for the Works archive list.
+A project's `cover` is one of these images. If it is a phone screen, also set `thumbnail` to a wide image for the Works archive list.
 
 ### Adding a project
 
