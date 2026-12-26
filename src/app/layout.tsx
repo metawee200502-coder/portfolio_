@@ -5,8 +5,10 @@ import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
+import { MotionLayer } from "@/components/motion/MotionLayer";
 import { MidnightRadio } from "@/components/radio/MidnightRadio";
-import { owner, site } from "@/data/site";
+import { projects } from "@/data/projects";
+import { navigation, owner, site } from "@/data/site";
 
 const shareImage = { url: "/images/og.jpg", width: 1200, height: 630, alt: "A grand hotel at blue hour with lit windows, titled BLUE NOIR" };
 
@@ -22,15 +24,30 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = { themeColor: "#101923", colorScheme: "dark" };
 
+/** Names shown on the curtain between pages. */
+const labels = Object.fromEntries([
+  ["/", site.name],
+  ...navigation.map(({ href, label }) => [href, label]),
+  ...projects.map(({ id, name }) => [`/works/${id}`, name]),
+]);
+
+/**
+ * Runs before the first paint. Nothing is hidden unless motion is on, and content comes back
+ * by itself if the page scripts never start.
+ */
+const motionScript = `(function(h){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;h.classList.add("motion");try{if(!sessionStorage.getItem("arrived")){sessionStorage.setItem("arrived","1");h.classList.add("arriving")}}catch(e){}setTimeout(function(){if(!("ready" in h.dataset))h.classList.remove("motion")},6000)})(document.documentElement)`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body>
+        <script dangerouslySetInnerHTML={{ __html: motionScript }} />
         <a className="skip" href="#main">Skip to content</a>
         <Header />
         <main id="main" tabIndex={-1} style={{ outline: "none" }}>{children}</main>
         <Footer />
         <MidnightRadio />
+        <MotionLayer labels={labels} name={site.name} owner={owner.name} />
       </body>
     </html>
   );

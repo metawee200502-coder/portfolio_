@@ -1,4 +1,5 @@
 import { ExternalLink } from "@/components/layout/ExternalLink";
+import { Title } from "@/components/motion/Title";
 import { contact, owner } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "../pages.module.css";
@@ -9,7 +10,7 @@ export default function ContactPage() {
   return (
     <>
       <header className="wrap page-head">
-        <h1>Contact</h1>
+        <Title as="h1">Contact</Title>
         <p className="lead">I’m looking for web application internships and junior roles in web, frontend or software development.</p>
       </header>
       <section className="wrap" aria-label="Contact details" style={{ paddingBottom: "var(--section)" }}>

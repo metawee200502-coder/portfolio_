@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Title } from "@/components/motion/Title";
 import { CourseworkTable } from "@/components/projects/CourseworkSection";
 import { SkillSection } from "@/components/skills/SkillSection";
 import { coursework, transcript } from "@/data/coursework";
@@ -11,16 +12,16 @@ export const metadata = pageMetadata("About", "A developer interested in buildin
 
 const Block = ({ id, title, children }: { id: string; title: string; children: React.ReactNode }) => (
   <section className="section ruled" aria-labelledby={id}>
-    <div className={`wrap ${styles.split}`}><h2 id={id}>{title}</h2><div className="prose">{children}</div></div>
+    <div className={`wrap ${styles.split}`}><Title id={id}>{title}</Title><div className="prose">{children}</div></div>
   </section>
 );
 
 export default function AboutPage() {
   return (
     <>
-      <header className={`wrap page-head ${styles.profile}`}>
-        <Image src="/images/portrait.webp" alt={`Portrait of ${owner.name}`} width={960} height={1200} sizes="(max-width: 60rem) 18rem, 400px" preload />
-        <h1>I design interfaces, then build them.</h1>
+      <header className={`wrap page-head ${styles.profile}`} data-reveal>
+        <Image className="veil" src="/images/portrait.webp" alt={`Portrait of ${owner.name}`} width={960} height={1200} sizes="(max-width: 60rem) 18rem, 400px" preload />
+        <Title as="h1">I design interfaces, then build them.</Title>
         <p className="lead">I’m {owner.name} (<span lang="th">{owner.nameThai}</span>), a developer interested in building digital experiences through thoughtful design and practical technology.</p>
       </header>
 
@@ -46,14 +47,14 @@ export default function AboutPage() {
 
       <section className="section ruled" aria-labelledby="tools">
         <div className="wrap">
-          <h2 id="tools" style={{ marginBottom: "2.5rem" }}>Tools and technologies</h2>
+          <Title id="tools" style={{ marginBottom: "2.5rem" }}>Tools and technologies</Title>
           <SkillSection preview />
         </div>
       </section>
 
       <section id="academic" className="section ruled" aria-labelledby="academic-title">
         <div className="wrap">
-          <h2 id="academic-title" style={{ marginBottom: "2.5rem" }}>Academic background</h2>
+          <Title id="academic-title" style={{ marginBottom: "2.5rem" }}>Academic background</Title>
           <dl className={styles.facts}>
             <div><dt>GPAX</dt><dd>{transcript.gpax}</dd></div>
             <div><dt>Credits earned</dt><dd>{transcript.creditsEarned}</dd></div>

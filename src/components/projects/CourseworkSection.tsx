@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Title } from "@/components/motion/Title";
 import type { Course } from "@/data/coursework";
 import { getProject } from "@/data/projects";
 import styles from "./projects.module.css";
@@ -30,7 +31,7 @@ export function CourseworkSection({ courses, projectName }: { courses: Course[];
   return (
     <section className="section ruled" aria-labelledby="coursework">
       <div className={`wrap ${styles.twoCol}`}>
-        <h2 id="coursework">Related coursework</h2>
+        <Title id="coursework">Related coursework</Title>
         <div>
           <CourseworkTable courses={courses} caption={`Courses related to ${projectName}`} />
           <p className={styles.note}>The grade belongs to the course. It is not a separate score for the project.</p>

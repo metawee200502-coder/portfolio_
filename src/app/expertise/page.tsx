@@ -1,3 +1,5 @@
+import { Title } from "@/components/motion/Title";
+import { SkillLightsPanel } from "@/components/skills/SkillLightsPanel";
 import { SkillSection } from "@/components/skills/SkillSection";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -7,10 +9,10 @@ export default function ExpertisePage() {
   return (
     <>
       <header className="wrap page-head">
-        <h1>Technical expertise</h1>
+        <Title as="h1">Technical expertise</Title>
         <p className="lead">No percentages. Each skill says how I have used it, and links to the project where that is confirmed.</p>
       </header>
-      <div className="wrap" style={{ paddingBottom: "var(--section)" }}><SkillSection /></div>
+      <div className="wrap" style={{ paddingBottom: "var(--section)" }}><SkillLightsPanel /><SkillSection /></div>
     </>
   );
 }

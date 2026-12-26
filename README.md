@@ -46,6 +46,12 @@ A project's `cover` is one of these images. If it is a phone screen, also set `t
 
 Add its ID to `ProjectId` and an entry to `projects`. The Works page, detail page, archive and sitemap update on their own. The hero has seven lit windows, so an eighth project also needs a window in `design/hotel-scene.mjs` and `src/components/home/HotelScene.tsx`.
 
+### Motion
+
+Effects that run across the site (lobby doors, page curtain, lamp light, loupe, card tilt) are in `src/components/motion/`. Night sky and flip board are in `src/components/home/`, skill lights in `src/components/skills/SkillLights.tsx` and the room key in `src/components/projects/RoomKey.tsx`. Their numbers and roles come from `src/data/`, so they follow your edits.
+
+Use `<Title>` for a heading that rises into place. For an image that unveils, give the image `className="veil"` and a parent `data-reveal`. The doors open once per browser session; to see them again, open a new tab. All of it stays off for visitors whose device asks for reduced motion.
+
 ### Artwork and music
 
 The hotel scene is drawn by `design/hotel-scene.mjs`, and the radio loop is synthesised by `design/make-radio-loop.py`. Both are original to this site. Only add music you own or have a licence for.

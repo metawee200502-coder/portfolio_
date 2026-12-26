@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ExternalLink } from "@/components/layout/ExternalLink";
+import { Title } from "@/components/motion/Title";
 import { notes } from "@/data/archive";
 import { getProject, linkLabels, projects } from "@/data/projects";
 import { pageMetadata } from "@/lib/metadata";
@@ -11,12 +12,12 @@ export default function ArchivePage() {
   return (
     <>
       <header className="wrap page-head">
-        <h1>Digital archive</h1>
+        <Title as="h1">Digital archive</Title>
         <p className="lead">Notes from the work, and the source material behind every project.</p>
       </header>
       <section className="section ruled" aria-labelledby="notes">
         <div className="wrap">
-          <h2 id="notes" style={{ marginBottom: "3rem" }}>Development notes</h2>
+          <Title id="notes" style={{ marginBottom: "3rem" }}>Development notes</Title>
           <div className={styles.notes}>
             {notes.map((note) => (
               <article key={note.title}>
@@ -30,7 +31,7 @@ export default function ArchivePage() {
       </section>
       <section className="section ruled" aria-labelledby="references">
         <div className="wrap">
-          <h2 id="references" style={{ marginBottom: "2.5rem" }}>Project references</h2>
+          <Title id="references" style={{ marginBottom: "2.5rem" }}>Project references</Title>
           <ul className={styles.rows}>
             {projects.map((project) => (
               <li key={project.id}>

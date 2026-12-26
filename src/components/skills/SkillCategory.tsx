@@ -1,3 +1,4 @@
+import { Title } from "@/components/motion/Title";
 import type { SkillCategory as Category } from "@/data/skills";
 import { SkillItem } from "./SkillItem";
 import styles from "./skills.module.css";
@@ -6,7 +7,7 @@ export function SkillCategory({ category }: { category: Category }) {
   return (
     <section id={category.id} className={styles.category} aria-labelledby={`${category.id}-title`}>
       <div className={styles.categoryHead}>
-        <h2 id={`${category.id}-title`}>{category.name}</h2>
+        <Title id={`${category.id}-title`}>{category.name}</Title>
         <p>{category.summary}</p>
       </div>
       <div>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink } from "@/components/layout/ExternalLink";
+import { Title } from "@/components/motion/Title";
 import { coursesFor } from "@/data/coursework";
 import { linkLabels, projects, type Project } from "@/data/projects";
 import { CourseworkSection } from "./CourseworkSection";
@@ -28,25 +29,25 @@ export function ProjectDetail({ project }: { project: Project }) {
   return (
     <article>
       <header className={`wrap page-head ${styles.detailHead}`}>
-        <h1>{project.name}</h1>
+        <Title as="h1">{project.name}</Title>
         <p className="lead">{project.summary}</p>
         <Links project={project} />
       </header>
 
-      <figure className={`wrap ${styles.cover}`}>
+      <figure className={`wrap ${styles.cover}`} data-reveal data-loupe>
         {isPhone ? (
-          <div className={styles.phoneStage} data-large>
+          <div className={`veil ${styles.phoneStage}`} data-large>
             {heroPhones.map((image) => <Image key={image.src} src={image.src} alt={image.alt} width={560} height={1212} sizes="(max-width: 60rem) 30vw, 280px" loading="eager" />)}
           </div>
         ) : (
-          <Image src={project.cover.src} alt={project.cover.alt} width={1440} height={900} sizes="(max-width: 90rem) 100vw, 1280px" preload />
+          <Image className="veil" src={project.cover.src} alt={project.cover.alt} width={1440} height={900} sizes="(max-width: 90rem) 100vw, 1280px" preload />
         )}
       </figure>
 
       <section className="section" aria-labelledby="overview">
         <div className={`wrap ${styles.overview}`}>
           <div>
-            <h2 id="overview">Overview</h2>
+            <Title id="overview">Overview</Title>
             <div className={`prose ${styles.overviewText}`}>
               {project.overview.map((text) => <p key={text}>{text}</p>)}
               {project.scopeNote && <p className={styles.note}>{project.scopeNote}</p>}
@@ -58,7 +59,7 @@ export function ProjectDetail({ project }: { project: Project }) {
 
       <section className="section ruled" aria-labelledby="role">
         <div className={`wrap ${styles.twoCol}`}>
-          <h2 id="role">My role</h2>
+          <Title id="role">My role</Title>
           <div>
             <ul className={styles.roles}>{project.role.map((item) => <li key={item}>{item}</li>)}</ul>
             {project.roleNote && <p className={styles.note}>{project.roleNote}</p>}
@@ -68,7 +69,7 @@ export function ProjectDetail({ project }: { project: Project }) {
 
       <section className="section ruled" aria-labelledby="features">
         <div className={`wrap ${styles.twoCol}`}>
-          <h2 id="features">Key features</h2>
+          <Title id="features">Key features</Title>
           <div className={styles.featureGroups}>
             {project.ai && (
               <div>
@@ -91,7 +92,7 @@ export function ProjectDetail({ project }: { project: Project }) {
 
       <section className="section ruled" aria-labelledby="stack">
         <div className={`wrap ${styles.twoCol}`}>
-          <h2 id="stack">{project.stackTitle === "Tools" ? "Tools" : "Technology stack"}</h2>
+          <Title id="stack">{project.stackTitle === "Tools" ? "Tools" : "Technology stack"}</Title>
           <div className={styles.stack}>
             {project.stack.map((group, position) => (
               <div key={group.title ?? position}>
