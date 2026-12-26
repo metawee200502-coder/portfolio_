@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Title } from "@/components/motion/Title";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
 import styles from "@/components/projects/projects.module.css";
-import { archiveProjects } from "@/data/projects";
+import { archiveProjects, phonesOf } from "@/data/projects";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata("Works", "Seven web and mobile projects: Wonwan, CHANEL, SuperCare, SpendSense, SUT FindBack and two early web projects.", "/works");
@@ -28,7 +28,13 @@ export default function WorksPage() {
           <ul className={styles.list}>
             {archiveProjects.map((project) => (
               <li key={project.id} data-reveal>
-                <Image className="veil" src={project.thumbnail ?? project.cover.src} alt="" width={1440} height={900} sizes="(max-width: 40rem) 100vw, 240px" />
+                {project.cover.src.includes("/phone/") ? (
+                  <div className={`veil ${styles.phoneThumb}`}>
+                    {phonesOf(project).slice(1, 4).map((image) => <Image key={image.src} src={image.src} alt="" width={560} height={1212} sizes="(max-width: 40rem) 25vw, 60px" />)}
+                  </div>
+                ) : (
+                  <Image className="veil" src={project.cover.src} alt="" width={1440} height={900} sizes="(max-width: 40rem) 100vw, 240px" />
+                )}
                 <div className={styles.listText}>
                   <h3><Link className={styles.cardLink} href={`/works/${project.id}`}>{project.name}</Link></h3>
                   <p>{project.summary}</p>

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ExternalLink } from "@/components/layout/ExternalLink";
 import { Title } from "@/components/motion/Title";
 import { coursesFor } from "@/data/coursework";
-import { linkLabels, projects, type Project } from "@/data/projects";
+import { linkLabels, phonesOf, projects, type Project } from "@/data/projects";
 import { CourseworkSection } from "./CourseworkSection";
 import { ProjectGallery } from "./ProjectGallery";
 import { ProjectMetadata } from "./ProjectMetadata";
@@ -25,7 +25,7 @@ export function ProjectDetail({ project }: { project: Project }) {
   const previous = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
   const isPhone = project.cover.src.includes("/phone/");
-  const heroPhones = project.gallery.flatMap((group) => group.images).filter((image) => image.kind === "phone").slice(1, 4);
+  const heroPhones = phonesOf(project).slice(1, 4);
 
   return (
     <article>

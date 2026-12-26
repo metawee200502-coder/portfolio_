@@ -1,13 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { Project, ProjectImage } from "@/data/projects";
+import { phonesOf, type Project } from "@/data/projects";
 import { RoomKey } from "./RoomKey";
 import styles from "./projects.module.css";
 
 export type CardLayout = "lead" | "split" | "phones";
-
-const phonesOf = (project: Project): ProjectImage[] =>
-  project.gallery.flatMap((group) => group.images).filter((image) => image.kind === "phone");
 
 function Visual({ project, layout }: { project: Project; layout: CardLayout }) {
   if (layout === "phones") {

@@ -27,8 +27,6 @@ export type Project = {
   ai?: { note: string; items: { name: string; body: string }[] };
   scopeNote?: string;
   cover: { src: string; alt: string };
-  /** Wide image for the Works archive list. Needed when the cover is a phone screen. */
-  thumbnail?: string;
   gallery: { title?: string; images: ProjectImage[] }[];
   galleryNote?: string;
   links: ProjectLink[];
@@ -240,7 +238,6 @@ export const projects: Project[] = [
     mainTech: ["Swift", "SwiftUI"],
     features: [{ items: ["Report lost items", "Discover found items", "Login", "Filters", "Item locations on a map", "Chat with the person who posted", "Notifications", "Admin dashboard"] }],
     cover: { src: phone("sut-findback-home"), alt: "SUT FindBack home screen with a grid of found items" },
-    thumbnail: wide("sut-findback"),
     gallery: [
       {
         images: [
@@ -338,3 +335,6 @@ export const linkLabels: Record<ProjectLink["kind"], string> = {
   figma: "View Figma Design",
   canva: "View Canva Presentation",
 };
+
+export const phonesOf = (project: Project): ProjectImage[] =>
+  project.gallery.flatMap((group) => group.images).filter((image) => image.kind === "phone");
