@@ -47,9 +47,9 @@ Then replace the contents of the `gh-pages` branch with `out/`, keeping the empt
 | Midnight Radio tracks | `src/data/radio.ts` |
 | Colours, type and spacing | `src/app/globals.css` |
 
-### Thai and the red theme
+### Thai and the colour themes
 
-The header button switches between English and Thai, and the theme button (a dot in the wide header, a row in the phone menu) switches between blue and wine red. Both choices are kept in the visitor's browser. English and blue are the defaults.
+The header button switches between English and Thai, and the theme button (a dot in the wide header, a row in the phone menu) switches between blue and wine red. Both choices are kept in the visitor's browser. English and wine red are the defaults.
 
 Write text in English inside `<T>` or `<Title>` and add its Thai to `src/data/th.ts`. The build stops if a sentence has no Thai. Client components use `<Both en="" th="" />`. Image descriptions and page titles stay in English.
 
@@ -75,4 +75,4 @@ Use `<Title>` for a heading that rises into place. For an image that unveils, gi
 
 ### Artwork and music
 
-The hotel scene is drawn by `design/hotel-scene.mjs`, and the radio loop is synthesised by `design/make-radio-loop.py`. Both are original to this site. Only add music you own or have a licence for.
+The hotel scene is drawn by `design/hotel-scene.mjs` (blue) and `design/hotel-scene-red.mjs` (wine red), and the radio loop is synthesised by `design/make-radio-loop.py`. Both are original to this site. Only add music you own or have a licence for.

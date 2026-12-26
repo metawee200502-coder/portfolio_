@@ -41,7 +41,7 @@
   color-scheme: dark;
 }
 
-/* Wine red, chosen with the theme button in the header. Same lightness as the blue, new hue. */
+/* Wine red, the default. The theme button in the header switches to the blue above. Same lightness as the blue, new hue. */
 html[data-theme="red"] {
   --navy: #34141b;
   --deep: #1b0a0f;
