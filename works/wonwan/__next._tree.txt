@@ -1,7 +1,7 @@
 :HL["/portfolio_/_next/static/chunks/0iq1rybxmnbzg.css","style"]
 :HC["/",""]
-:HL["/portfolio_/_next/static/chunks/245fjgmzz-_z_.css","style"]
+:HL["/portfolio_/_next/static/chunks/0_518752p8ngs.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"wonwan","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"works","h":262240,"c":"$Q2"}]]
-0:{"b":"wOJ4-qK3A26MPkWUC2aIn","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"Tt-NHCqZ4ha4pl8C2khCa","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
