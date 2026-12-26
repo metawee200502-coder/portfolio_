@@ -9,7 +9,15 @@ import styles from "./layout.module.css";
 export function Header() {
   const pathname = usePathname().replace(/(.)\/$/, "$1");
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(scrollY > 8);
+    onScroll();
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -31,7 +39,7 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className={styles.header} data-open={open}>
+    <header className={styles.header} data-open={open} data-scrolled={scrolled}>
       <div className={`wrap ${styles.bar}`}>
         <Link href="/" className={styles.brand} onClick={() => setOpen(false)}>{owner.name}</Link>
         <button ref={toggle} type="button" className={styles.toggle} aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>

@@ -14,6 +14,11 @@
 .footer li a { display: inline-block; padding-block: 0.6rem; transition: color 0.3s; }
 .footer li a:hover { color: var(--ivory); }
 
+/* On phones and tablets the header stays, and gains a backing once the page moves under it. */
+@media (max-width: 59.99rem) and (scripting: enabled) {
+  .header { position: fixed; transition: background-color 0.4s; }
+  .header[data-scrolled="true"] { background: rgb(16 25 35 / 0.985); }
+}
 @media (min-width: 52rem) { .toggle { display: none; } }
 @media (max-width: 51.99rem) {
   .header[data-open="true"] { position: fixed; border-color: transparent; }
