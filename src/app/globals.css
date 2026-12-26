@@ -1,0 +1,69 @@
+:root {
+  --navy: #172536;
+  --deep: #101923;
+  --surface: #202c39;
+  --dusty: #657789;
+  --burgundy: #6b3b48;
+  --silver: #a8adb2;
+  --ivory: #f1ebdd;
+  --muted: #b6b3ae;
+  --line: rgb(168 173 178 / 0.22);
+  --line-strong: rgb(168 173 178 / 0.5);
+
+  --serif: "Playfair Display Variable", Georgia, serif;
+  --sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --section: clamp(5rem, 11vw, 9.5rem);
+  --header: 4.75rem;
+  --ease: cubic-bezier(0.22, 0.7, 0.25, 1);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--deep); scroll-padding-top: calc(var(--header) + 1rem); -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--deep); color: var(--muted); font: 400 1rem/1.7 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1, h2, h3 { color: var(--ivory); font-family: var(--serif); font-weight: 400; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 6.2vw, 5.25rem); line-height: 1.06; letter-spacing: -0.018em; }
+h2 { font-size: clamp(2rem, 3.9vw, 3.35rem); line-height: 1.13; letter-spacing: -0.012em; }
+h3 { font-size: clamp(1.35rem, 2vw, 1.7rem); line-height: 1.25; }
+p { text-wrap: pretty; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--ivory); outline-offset: 4px; border-radius: 2px; }
+::selection { background: var(--burgundy); color: var(--ivory); }
+
+/* Film grain, kept faint and behind pointer events. */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.wrap { width: 100%; max-width: 90rem; margin-inline: auto; padding-inline: var(--gutter); }
+.section { padding-block: var(--section); }
+.ruled { border-top: 1px solid var(--line); }
+.mono { font: 400 0.8125rem/1.6 var(--mono); color: var(--silver); }
+.lead { font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.65; max-width: 38em; }
+.prose { display: grid; gap: 1.2em; max-width: 36em; }
+.button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: 0.65rem 1.5rem;
+  border: 1px solid var(--line-strong); border-radius: 4px; color: var(--ivory); font-weight: 500; font-size: 0.95rem;
+  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+.button:hover { background: var(--ivory); border-color: var(--ivory); color: var(--deep); }
+.link { color: var(--ivory); background: linear-gradient(var(--silver), var(--silver)) 0 100% / 100% 1px no-repeat; padding-bottom: 0.2em; transition: background-size 0.4s var(--ease); }
+.link:hover, a:hover > .link { background-size: 0 1px; background-position: 100% 100%; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+.actions .link { padding-top: 0.8rem; }
+.page-head { padding-block: calc(var(--header) + clamp(3.5rem, 8vw, 7rem)) clamp(3rem, 6vw, 5rem); display: grid; gap: 1.6rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 1rem; top: -5rem; z-index: 80; background: var(--ivory); color: var(--deep); padding: 0.7rem 1.1rem; border-radius: 4px; }
+.skip:focus { top: 1rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition-duration: 0.01ms !important; }
+}

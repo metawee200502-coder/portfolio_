@@ -1,0 +1,49 @@
+.hero { --hero-h: max(42rem, 100svh); --scene-w: max(100vw, calc(var(--hero-h) * 16 / 9)); position: relative; height: var(--hero-h); overflow: hidden; background: var(--navy); }
+.scene { position: absolute; right: 0; bottom: 0; width: var(--scene-w); aspect-ratio: 16 / 9; }
+.scene > img { width: 100%; height: 100%; }
+.hero::after { content: ""; position: absolute; inset: auto 0 0; height: 7rem; background: linear-gradient(transparent, var(--deep)); pointer-events: none; }
+
+.window { position: absolute; width: 2.583%; height: 8.296%; }
+.window::before { content: ""; position: absolute; inset: 0; background: #16222e; opacity: 0; animation: lights-on 0.9s calc(0.5s + var(--order) * 0.22s) steps(3, jump-none) both; }
+.window::after { content: ""; position: absolute; inset: -75% -150%; pointer-events: none; background: radial-gradient(closest-side, rgb(238 214 168 / 0.42), rgb(238 214 168 / 0.13) 48%, transparent); mix-blend-mode: screen; transition: opacity 0.4s; opacity: 0.85; animation: glow-on 1.2s calc(0.6s + var(--order) * 0.22s) var(--ease) backwards; }
+.window:hover::after, .window:focus-visible::after { opacity: 1; background: radial-gradient(closest-side, rgb(246 226 186 / 0.75), rgb(238 214 168 / 0.22) 50%, transparent); }
+.window span { position: absolute; z-index: 2; left: 50%; bottom: calc(100% + 0.7rem); translate: -50% 4px; width: max-content; max-width: 15rem; padding: 0.4rem 0.8rem; background: var(--deep); border: 1px solid var(--line-strong); border-radius: 4px; color: var(--ivory); font-size: 0.875rem; line-height: 1.4; opacity: 0; transition: opacity 0.25s, translate 0.25s; pointer-events: none; }
+.window:hover, .window:focus-visible { z-index: 3; }
+.window:hover span, .window:focus-visible span { opacity: 1; translate: -50% 0; }
+@keyframes lights-on { from { opacity: 1; } to { opacity: 0; } }
+@keyframes glow-on { from { opacity: 0; } }
+
+.copy { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; pointer-events: none; padding-block: var(--header) 5rem; }
+.copy > * { pointer-events: auto; }
+.copy h1 { font-size: clamp(2.6rem, 4.35vw, 5rem); max-width: 7.7em; }
+.copy p { max-width: 25rem; margin-top: 1.6rem; color: #d3d0c9; font-size: 1.1rem; }
+.copy .heroActions { margin-top: 2.3rem; }
+
+.intro { display: grid; gap: 2.5rem clamp(2rem, 8vw, 8rem); }
+.statement { font: 400 clamp(1.6rem, 3vw, 2.55rem)/1.35 var(--serif); color: var(--ivory); max-width: 24em; text-wrap: pretty; }
+.introSide { max-width: 27rem; }
+.sectionHead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
+
+.about { display: grid; gap: 3rem clamp(2rem, 7vw, 7rem); align-items: center; }
+.aboutArt { overflow: hidden; border: 1px solid var(--line); border-radius: 6px; aspect-ratio: 4 / 3; }
+.aboutArt img { width: 100%; height: 100%; object-fit: cover; }
+.aboutText { display: grid; gap: 1.6rem; justify-items: start; }
+
+.contact { background: var(--navy); }
+.contactInner { display: grid; gap: 1.8rem; justify-items: start; }
+.contactInner h2 { max-width: 15em; font-size: clamp(2.2rem, 5vw, 4.2rem); }
+
+@media (min-width: 60rem) {
+  .intro { grid-template-columns: 1.6fr 1fr; align-items: end; }
+  .about { grid-template-columns: 1.1fr 1fr; }
+}
+@media (max-width: 59.99rem) {
+  .scene { right: auto; left: calc(var(--scene-w) * -0.435); }
+  .copy { justify-content: flex-end; padding-bottom: 5.5rem; }
+  .hero::before { content: ""; position: absolute; inset: auto 0 0; height: 72%; z-index: 1; pointer-events: none; background: linear-gradient(transparent, rgb(16 25 35 / 0.86) 42%, var(--deep)); }
+  .copy h1 { font-size: clamp(2.35rem, 9.4vw, 4rem); max-width: 9.2em; }
+  .copy p { margin-top: 1rem; font-size: 1rem; }
+  .copy .heroActions { margin-top: 1.6rem; }
+}
+@media (min-width: 40rem) and (max-width: 59.99rem) { .scene { left: calc(var(--scene-w) * -0.3); } }
+@media (max-width: 59.99rem) and (min-aspect-ratio: 1/1) { .scene { left: auto; right: 0; } }

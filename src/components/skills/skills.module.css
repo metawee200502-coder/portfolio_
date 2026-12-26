@@ -1,0 +1,26 @@
+.index { border-top: 1px solid var(--line); }
+.index div { display: grid; gap: 0.3rem 2rem; padding-block: 1.25rem; border-bottom: 1px solid var(--line); align-items: baseline; }
+.index dt { font: 400 clamp(1.25rem, 2vw, 1.6rem)/1.3 var(--serif); color: var(--ivory); }
+.index dt a { transition: color 0.3s; }
+.index dt a:hover { color: var(--silver); }
+.index dd { font: 400 0.875rem/1.7 var(--mono); color: var(--silver); }
+
+.category { display: grid; gap: 2rem clamp(2rem, 7vw, 7rem); padding-block: clamp(3rem, 6vw, 5.5rem); border-top: 1px solid var(--line); }
+.categoryHead h2 { font-size: clamp(1.7rem, 2.8vw, 2.4rem); margin-bottom: 0.9rem; }
+.categoryHead p { max-width: 24rem; }
+.group + .group { margin-top: 2.5rem; }
+.group h3 { font: 500 1rem/1.5 var(--sans); color: var(--silver); padding-bottom: 0.75rem; }
+.item { display: grid; gap: 0.15rem 1.5rem; padding-block: 1rem; border-top: 1px solid var(--line); align-items: baseline; }
+.name { color: var(--ivory); font-size: 1.15rem; font-weight: 500; }
+.level { color: var(--silver); font-size: 0.9rem; }
+.skillNote { display: block; font-size: 0.9rem; margin-top: 0.35rem; }
+.skillNote:first-child { margin-top: 0; }
+.footnote { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--line); font-size: 0.9rem; max-width: 36rem; }
+@media (min-width: 48rem) {
+  .index div { grid-template-columns: 1fr 1.4fr; }
+  .item { grid-template-columns: 1fr 9.5rem 1.35fr; }
+}
+@media (min-width: 60rem) {
+  .category { grid-template-columns: 1fr 1.9fr; }
+  .categoryHead { position: sticky; top: 2.5rem; align-self: start; }
+}

@@ -1,0 +1,14 @@
+.split { display: grid; gap: 2rem clamp(2rem, 7vw, 7rem); }
+.split .prose p { font-size: 1.05rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 2rem; margin-bottom: 3.5rem; }
+.facts dt { color: var(--silver); font-size: 0.95rem; }
+.facts dd { font: 400 clamp(2.4rem, 4vw, 3.4rem)/1.2 var(--serif); color: var(--ivory); }
+.rows { border-top: 1px solid var(--line); }
+.rows > * { display: grid; gap: 0.4rem 2rem; padding-block: 1.6rem; border-bottom: 1px solid var(--line); align-items: baseline; }
+.rows h3, .rows dt { font: 400 1.35rem/1.3 var(--serif); color: var(--ivory); }
+.rows .links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.75rem; }
+.pending { color: var(--silver); }
+.notes { display: grid; gap: 3rem clamp(2rem, 4vw, 4rem); }
+.notes article { display: grid; gap: 1rem; align-content: start; justify-items: start; border-top: 1px solid var(--line-strong); padding-top: 1.5rem; }
+@media (min-width: 48rem) { .rows > * { grid-template-columns: 1fr 1.6fr; } }
+@media (min-width: 60rem) { .split { grid-template-columns: 1fr 1.9fr; } .notes { grid-template-columns: repeat(3, 1fr); } }

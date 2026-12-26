@@ -1,0 +1,82 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { Metadata } from "next";
+import { HotelScene } from "@/components/home/HotelScene";
+import { ExternalLink } from "@/components/layout/ExternalLink";
+import { ProjectGrid } from "@/components/projects/ProjectGrid";
+import { SkillSection } from "@/components/skills/SkillSection";
+import { contact } from "@/data/site";
+import styles from "@/components/home/home.module.css";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+
+export default function HomePage() {
+  return (
+    <>
+      <section className={styles.hero}>
+        <div className={`wrap ${styles.copy}`}>
+          <h1>Creating digital experiences with purpose and feeling.</h1>
+          <p>I’m a web and mobile developer who also designs the interfaces I build.</p>
+          <div className={`actions ${styles.heroActions}`}>
+            <Link href="/works" className="button">View works</Link>
+            <Link href="/about" className="button">About me</Link>
+          </div>
+        </div>
+        <HotelScene />
+      </section>
+
+      <section className="section" aria-label="Introduction">
+        <div className={`wrap ${styles.intro}`}>
+          <p className={styles.statement}>
+            I like the point where a design decision becomes working code. BLUE NOIR collects seven academic projects made there, from a full-stack marketplace to a native iOS app.
+          </p>
+          <p className={styles.introSide}>Each project lists what I was responsible for, what the team shared, and where to see the source or the design.</p>
+        </div>
+      </section>
+
+      <section className="section ruled" aria-labelledby="selected">
+        <div className="wrap">
+          <div className={styles.sectionHead}>
+            <h2 id="selected">Selected projects</h2>
+            <Link href="/works" className="link">See all seven projects</Link>
+          </div>
+          <ProjectGrid />
+        </div>
+      </section>
+
+      <section className="section ruled" aria-labelledby="expertise">
+        <div className="wrap">
+          <div className={styles.sectionHead}>
+            <h2 id="expertise">Technical expertise</h2>
+            <Link href="/expertise" className="link">See where each skill was used</Link>
+          </div>
+          <SkillSection preview />
+        </div>
+      </section>
+
+      <section className="section ruled" aria-labelledby="about">
+        <div className={`wrap ${styles.about}`}>
+          <div className={styles.aboutArt}>
+            <Image src="/images/wide/window-hotel-booking.webp" alt="" width={1440} height={900} sizes="(max-width: 60rem) 100vw, 640px" />
+          </div>
+          <div className={styles.aboutText}>
+            <h2 id="about">Design and code, by the same hand</h2>
+            <p className="lead">I’m interested in building digital experiences through thoughtful design and practical technology. In most of my projects I worked on both the interface design and the frontend.</p>
+            <Link href="/about" className="link">More about me</Link>
+          </div>
+        </div>
+      </section>
+
+      <section className={`section ${styles.contact}`} aria-labelledby="contact">
+        <div className={`wrap ${styles.contactInner}`}>
+          <h2 id="contact">Looking for an intern or a junior developer?</h2>
+          <p className="lead">I’m looking for web, frontend and software development roles where I can keep learning by building.</p>
+          <div className="actions">
+            <Link href="/contact" className="button">Contact me</Link>
+            <ExternalLink href={contact.github.href} className="button">See my GitHub</ExternalLink>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
