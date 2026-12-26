@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { navigation, owner } from "@/data/site";
-import { LanguageSwitch } from "./Preferences";
+import { LanguageSwitch, ThemeSwitch } from "./Preferences";
 import styles from "./layout.module.css";
 
 export function Header() {
@@ -54,6 +54,7 @@ export function Header() {
               </li>
             ))}
           </ul>
+          <ThemeSwitch />
         </nav>
       </div>
     </header>

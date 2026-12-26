@@ -3,7 +3,6 @@ import { T } from "@/components/i18n/T";
 import Link from "next/link";
 import { contact, navigation, site } from "@/data/site";
 import { ExternalLink } from "./ExternalLink";
-import { ThemeDot } from "./Preferences";
 import styles from "./layout.module.css";
 
 export function Footer() {
@@ -12,7 +11,7 @@ export function Footer() {
       <div className={`wrap ${styles.footerInner}`}>
         <div>
           <Link href="/" className={styles.footerBrand}>{site.name}</Link>
-          <p className={styles.tagline}><T>Personal developer portfolio</T><ThemeDot /></p>
+          <p><T>Personal developer portfolio</T></p>
         </div>
         <nav aria-label="Footer">
           <ul>

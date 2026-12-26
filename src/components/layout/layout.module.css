@@ -4,6 +4,11 @@
 .language { margin-left: auto; min-width: 44px; min-height: 44px; padding: 0.4rem; background: none; border: 0; cursor: pointer; position: relative; z-index: 2; color: var(--silver); font-size: 0.9rem; transition: color 0.3s; }
 .language:hover { color: var(--ivory); }
 .toggle { background: none; border: 0; cursor: pointer; padding: 0.75rem 0 0.75rem 1rem; min-height: 44px; position: relative; z-index: 2; font-size: 0.95rem; }
+/* The dot shows the colour the button changes to. */
+.theme { display: flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0; background: none; border: 0; cursor: pointer; }
+.theme::after { content: ""; flex: none; width: 9px; height: 9px; border-radius: 50%; background: #9c2b3a; transition: scale 0.3s; }
+:global(html[data-theme="red"]) .theme::after { background: #4d7199; }
+.theme:hover::after { scale: 1.4; }
 .nav ul { display: flex; gap: clamp(1.25rem, 2.6vw, 2.5rem); }
 .nav a { display: block; padding-block: 0.7rem; font-size: 0.95rem; color: var(--silver); transition: color 0.3s; }
 .nav a:hover { color: var(--ivory); }
@@ -12,12 +17,6 @@
 .footer { border-top: 1px solid var(--line); padding-block: 3.5rem 7rem; }
 .footerInner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 2.5rem; font-size: 0.95rem; }
 .footerBrand { display: inline-block; font: 400 1.9rem/1.2 var(--serif); letter-spacing: 0.05em; color: var(--ivory); margin-bottom: 0.4rem; }
-.tagline { display: flex; align-items: center; }
-.themeDot { display: grid; place-items: center; width: 44px; height: 44px; background: none; border: 0; cursor: pointer; }
-/* Shows the colour it changes to, kept faint on purpose. */
-.themeDot::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #9c2b3a; opacity: 0.75; transition: scale 0.3s, opacity 0.3s; }
-:global(html[data-theme="red"]) .themeDot::after { background: #4d7199; }
-.themeDot:hover::after { scale: 1.5; opacity: 1; }
 .footer ul { display: flex; flex-wrap: wrap; gap: 0.25rem 1.75rem; }
 .footer li a { display: inline-block; padding-block: 0.6rem; transition: color 0.3s; }
 .footer li a:hover { color: var(--ivory); }
@@ -27,12 +26,19 @@
 @media (max-width: 59.99rem) {
   .header { position: fixed; background-color: var(--deep); box-shadow: 0 -4rem var(--deep), 0 -8rem var(--deep); }
 }
-@media (min-width: 52rem) { .toggle { display: none; } .language { order: 1; margin-left: clamp(1rem, 2.2vw, 2rem); } .nav { margin-left: auto; } }
+@media (min-width: 52rem) {
+  .toggle { display: none; }
+  .language { order: 1; margin-left: 0; }
+  .nav { display: flex; align-items: center; gap: clamp(0.5rem, 1.4vw, 1.25rem); margin-left: auto; }
+  .theme > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
 @media (max-width: 51.99rem) {
   .header[data-open="true"] { position: fixed; border-color: transparent; }
   .nav { display: none; }
-  .header[data-open="true"] .nav { display: flex; position: fixed; inset: 0; background: var(--deep); box-shadow: 0 0 0 8rem var(--deep); padding: calc(var(--header) + 1.5rem) var(--gutter) 6rem; overflow-y: auto; }
+  .header[data-open="true"] .nav { display: flex; flex-direction: column; position: fixed; inset: 0; background: var(--deep); box-shadow: 0 0 0 8rem var(--deep); padding: calc(var(--header) + 1.5rem) var(--gutter) 6rem; overflow-y: auto; }
   .nav ul { flex-direction: column; gap: 0; width: 100%; }
   .nav a { font: 400 2.1rem/1.2 var(--serif); padding-block: 1rem; border-bottom: 1px solid var(--line); color: var(--ivory); }
+  .theme { justify-content: space-between; width: 100%; margin-top: 1.5rem; min-height: 3.5rem; color: var(--silver); font-size: 1rem; }
+  .theme::after { width: 14px; height: 14px; margin-right: 4px; }
   .nav a[aria-current] { box-shadow: none; color: var(--silver); }
 }

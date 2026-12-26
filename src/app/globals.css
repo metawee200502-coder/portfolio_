@@ -41,7 +41,7 @@
   color-scheme: dark;
 }
 
-/* Wine red, chosen with the dot in the footer. Same lightness as the blue, new hue. */
+/* Wine red, chosen with the theme button in the header. Same lightness as the blue, new hue. */
 html[data-theme="red"] {
   --navy: #34141b;
   --deep: #1b0a0f;

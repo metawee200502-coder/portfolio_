@@ -20,8 +20,8 @@ export function LanguageSwitch() {
   );
 }
 
-/** The quiet dot in the footer: turns the site wine red, or back to blue. */
-export function ThemeDot() {
+/** Turns the site wine red, or back to blue. A small dot in the wide header, a labelled row in the phone menu. */
+export function ThemeSwitch() {
   const change = () => {
     const root = document.documentElement;
     const next = root.dataset.theme === "red" ? "blue" : "red";
@@ -29,8 +29,9 @@ export function ThemeDot() {
     save("theme", next);
   };
   return (
-    <button type="button" className={styles.themeDot} onClick={change}>
-      <span className="sr-only"><Both en="Change the colour of the site" th="เปลี่ยนสีของเว็บไซต์" /></span>
+    <button type="button" className={styles.theme} onClick={change}>
+      <span className="for-blue"><Both en="Switch to red" th="เปลี่ยนเป็นธีมสีแดง" /></span>
+      <span className="for-red"><Both en="Switch to blue" th="เปลี่ยนเป็นธีมสีน้ำเงิน" /></span>
     </button>
   );
 }

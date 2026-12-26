@@ -49,7 +49,7 @@ Then replace the contents of the `gh-pages` branch with `out/`, keeping the empt
 
 ### Thai and the red theme
 
-The header button switches between English and Thai, and the small dot next to the footer tagline switches between blue and wine red. Both choices are kept in the visitor's browser. English and blue are the defaults.
+The header button switches between English and Thai, and the theme button (a dot in the wide header, a row in the phone menu) switches between blue and wine red. Both choices are kept in the visitor's browser. English and blue are the defaults.
 
 Write text in English inside `<T>` or `<Title>` and add its Thai to `src/data/th.ts`. The build stops if a sentence has no Thai. Client components use `<Both en="" th="" />`. Image descriptions and page titles stay in English.
 
