@@ -19,7 +19,7 @@ export function ProjectGallery({ project }: { project: Project }) {
             {group.title && <h3>{group.title}</h3>}
             <div className={styles.shots} data-kind={group.images[0].kind}>
               {group.images.map((image) => (
-                <figure key={image.caption} data-kind={image.kind} data-reveal data-loupe>
+                <figure key={image.caption} data-kind={image.kind} data-reveal>
                   <Image className="veil" src={image.src} alt={image.alt} width={size[image.kind][0]} height={size[image.kind][1]} sizes={image.kind === "wide" ? "(max-width: 60rem) 100vw, 660px" : "260px"} />
                   <figcaption>{image.caption}</figcaption>
                 </figure>

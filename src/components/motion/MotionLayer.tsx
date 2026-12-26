@@ -68,8 +68,8 @@ function usePageTurn(pathname: string, curtain: React.RefObject<HTMLDivElement |
   }, [pathname, curtain, turning]);
 }
 
-/** Lamp light, card tilt and the loupe all follow the mouse. Touch screens skip them. */
-function usePointer(lamp: React.RefObject<HTMLDivElement | null>, lens: React.RefObject<HTMLDivElement | null>) {
+/** Lamp light and card tilt follow the mouse. Touch screens skip them. */
+function usePointer(lamp: React.RefObject<HTMLDivElement | null>) {
   useEffect(() => {
     let x = 0, y = 0, lampX = 0, lampY = 0, frame = 0;
     let tilted: HTMLElement | null = null;
@@ -92,47 +92,24 @@ function usePointer(lamp: React.RefObject<HTMLDivElement | null>, lens: React.Re
       next.style.setProperty("--rx", `${clamp((y - box.y) / box.height - 0.5) * -4}deg`);
     };
 
-    const magnify = (target: Element | null) => {
-      const glass = lens.current;
-      if (!glass) return;
-      const image = target?.closest<HTMLImageElement>("[data-loupe] img");
-      glass.toggleAttribute("data-on", Boolean(image));
-      if (!image) return;
-      const zoom = 2.1, radius = glass.offsetWidth / 2;
-      const box = image.getBoundingClientRect();
-      // Match object-fit: cover, which large covers use with a 40% vertical position.
-      const ratio = image.naturalWidth / image.naturalHeight;
-      const width = Math.max(box.width, box.height * ratio), height = width / ratio;
-      const atX = x - box.x + (width - box.width) / 2, atY = y - box.y + (height - box.height) * 0.4;
-      glass.style.transform = `translate(${x - radius}px, ${y - radius}px)`;
-      glass.style.backgroundImage = `url("${image.getAttribute("src")}")`;
-      glass.style.backgroundSize = `${width * zoom}px ${height * zoom}px`;
-      glass.style.backgroundPosition = `${radius - atX * zoom}px ${radius - atY * zoom}px`;
-    };
-
     const onMove = (event: PointerEvent) => {
-      if (event.pointerType !== "mouse") return;
+      if (event.pointerType !== "mouse" || !animated()) return;
       const target = event.target instanceof Element ? event.target : null;
       ({ clientX: x, clientY: y } = event);
-      magnify(target);
-      if (!animated()) return;
       lamp.current?.setAttribute("data-on", "");
       if (!frame) frame = requestAnimationFrame(follow);
       tilt(target);
     };
-    const hideLens = () => lens.current?.removeAttribute("data-on");
-    const leave = () => { hideLens(); lamp.current?.removeAttribute("data-on"); };
+    const leave = () => lamp.current?.removeAttribute("data-on");
 
     addEventListener("pointermove", onMove);
-    addEventListener("scroll", hideLens, { passive: true });
     root().addEventListener("pointerleave", leave);
     return () => {
       removeEventListener("pointermove", onMove);
-      removeEventListener("scroll", hideLens);
       root().removeEventListener("pointerleave", leave);
       cancelAnimationFrame(frame);
     };
-  }, [lamp, lens]);
+  }, [lamp]);
 }
 
 /** Everything that moves across the whole site. `labels` maps each address to the name on the curtain. */
@@ -140,13 +117,12 @@ export function MotionLayer({ labels, name, owner }: { labels: Record<string, st
   const pathname = usePathname();
   const curtain = useRef<HTMLDivElement>(null);
   const lamp = useRef<HTMLDivElement>(null);
-  const lens = useRef<HTMLDivElement>(null);
   const doors = useRef<HTMLDivElement>(null);
   const turning = useRef(false);
 
   useReveals(pathname, turning);
   usePageTurn(pathname, curtain, turning, labels);
-  usePointer(lamp, lens);
+  usePointer(lamp);
 
   useEffect(() => {
     const skip = () => doors.current?.setAttribute("data-skip", "");
@@ -158,7 +134,6 @@ export function MotionLayer({ labels, name, owner }: { labels: Record<string, st
   return (
     <div aria-hidden="true">
       <div ref={lamp} className={styles.lamp} />
-      <div ref={lens} className={styles.lens} />
       <div ref={curtain} className={styles.curtain}><span /></div>
       <div ref={doors} className={styles.doors}>
         <i /><i />

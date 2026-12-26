@@ -34,7 +34,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         <Links project={project} />
       </header>
 
-      <figure className={`wrap ${styles.cover}`} data-reveal data-loupe>
+      <figure className={`wrap ${styles.cover}`} data-reveal>
         {isPhone ? (
           <div className={`veil ${styles.phoneStage}`} data-large>
             {heroPhones.map((image) => <Image key={image.src} src={image.src} alt={image.alt} width={560} height={1212} sizes="(max-width: 60rem) 30vw, 280px" loading="eager" />)}
