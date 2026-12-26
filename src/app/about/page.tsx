@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { CourseworkTable } from "@/components/projects/CourseworkSection";
 import { SkillSection } from "@/components/skills/SkillSection";
 import { coursework, transcript } from "@/data/coursework";
+import { owner } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "../pages.module.css";
 
@@ -16,9 +18,10 @@ const Block = ({ id, title, children }: { id: string; title: string; children: R
 export default function AboutPage() {
   return (
     <>
-      <header className="wrap page-head">
+      <header className={`wrap page-head ${styles.profile}`}>
+        <Image src="/images/portrait.webp" alt={`Portrait of ${owner.name}`} width={960} height={1200} sizes="(max-width: 60rem) 18rem, 400px" preload />
         <h1>I design interfaces, then build them.</h1>
-        <p className="lead">I’m a developer interested in building digital experiences through thoughtful design and practical technology.</p>
+        <p className="lead">I’m {owner.name} (<span lang="th">{owner.nameThai}</span>), a developer interested in building digital experiences through thoughtful design and practical technology.</p>
       </header>
 
       <Block id="profile" title="Developer profile">

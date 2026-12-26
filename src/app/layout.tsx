@@ -6,7 +6,7 @@ import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MidnightRadio } from "@/components/radio/MidnightRadio";
-import { site } from "@/data/site";
+import { owner, site } from "@/data/site";
 
 const shareImage = { url: "/images/og.jpg", width: 1200, height: 630, alt: "A grand hotel at blue hour with lit windows, titled BLUE NOIR" };
 
@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
+  authors: [{ name: owner.name }],
+  creator: owner.name,
   openGraph: { type: "website", siteName: site.name, locale: "en_US", images: [shareImage] },
   twitter: { card: "summary_large_image", images: [shareImage] },
 };

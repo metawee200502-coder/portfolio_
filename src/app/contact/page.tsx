@@ -1,5 +1,5 @@
 import { ExternalLink } from "@/components/layout/ExternalLink";
-import { contact } from "@/data/site";
+import { contact, owner } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 import styles from "../pages.module.css";
 
@@ -14,6 +14,7 @@ export default function ContactPage() {
       </header>
       <section className="wrap" aria-label="Contact details" style={{ paddingBottom: "var(--section)" }}>
         <dl className={styles.rows}>
+          <div><dt>Name</dt><dd>{owner.name} <span lang="th" className={styles.pending}>{owner.nameThai}</span></dd></div>
           <div>
             <dt>Email</dt>
             <dd>{contact.email ? <a className="link" href={`mailto:${contact.email}`}>{contact.email}</a> : <span className={styles.pending}>Address to be added</span>}</dd>

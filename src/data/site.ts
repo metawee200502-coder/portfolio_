@@ -12,6 +12,8 @@ export const site = {
   url: host ?? "http://localhost:3000",
 };
 
+export const owner = { name: "Metawee Maithong", nameThai: "เมธาวี ไหมทอง" };
+
 /** Leave a value as null until it is confirmed. The pages adapt on their own. */
 export const contact: {
   email: string | null;
@@ -20,7 +22,7 @@ export const contact: {
   /** Put the file in public/ and set the path, for example "/resume.pdf". */
   resume: string | null;
 } = {
-  email: null,
+  email: "metawee.m1a@gmail.com",
   github: { label: "metawee200502-coder", href: "https://github.com/metawee200502-coder" },
   links: [],
   resume: null,

@@ -1,5 +1,6 @@
 .split { display: grid; gap: 2rem clamp(2rem, 7vw, 7rem); }
 .split .prose p { font-size: 1.05rem; }
+.profile img { width: 100%; max-width: 18rem; border: 1px solid var(--line); border-radius: 6px; }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 2rem; margin-bottom: 3.5rem; }
 .facts dt { color: var(--silver); font-size: 0.95rem; }
 .facts dd { font: 400 clamp(2.4rem, 4vw, 3.4rem)/1.2 var(--serif); color: var(--ivory); }
@@ -11,4 +12,8 @@
 .notes { display: grid; gap: 3rem clamp(2rem, 4vw, 4rem); }
 .notes article { display: grid; gap: 1rem; align-content: start; justify-items: start; border-top: 1px solid var(--line-strong); padding-top: 1.5rem; }
 @media (min-width: 48rem) { .rows > * { grid-template-columns: 1fr 1.6fr; } }
-@media (min-width: 60rem) { .split { grid-template-columns: 1fr 1.9fr; } .notes { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 60rem) {
+  .profile { grid-template-columns: 1fr min(25rem, 32vw); column-gap: clamp(3rem, 7vw, 7rem); }
+  .profile img { grid-area: 1 / 2 / 3; max-width: none; }
+  .profile h1 { align-self: end; }
+  .split { grid-template-columns: 1fr 1.9fr; } .notes { grid-template-columns: repeat(3, 1fr); } }

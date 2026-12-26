@@ -5,7 +5,7 @@ import { HotelScene } from "@/components/home/HotelScene";
 import { ExternalLink } from "@/components/layout/ExternalLink";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
 import { SkillSection } from "@/components/skills/SkillSection";
-import { contact } from "@/data/site";
+import { contact, owner } from "@/data/site";
 import styles from "@/components/home/home.module.css";
 
 export const metadata: Metadata = { alternates: { canonical: "/" } };
@@ -16,7 +16,7 @@ export default function HomePage() {
       <section className={styles.hero}>
         <div className={`wrap ${styles.copy}`}>
           <h1>Creating digital experiences with purpose and feeling.</h1>
-          <p>I’m a web and mobile developer who also designs the interfaces I build.</p>
+          <p>I’m {owner.name}, a web and mobile developer who also designs the interfaces I build.</p>
           <div className={`actions ${styles.heroActions}`}>
             <Link href="/works" className="button">View works</Link>
             <Link href="/about" className="button">About me</Link>
@@ -57,10 +57,11 @@ export default function HomePage() {
       <section className="section ruled" aria-labelledby="about">
         <div className={`wrap ${styles.about}`}>
           <div className={styles.aboutArt}>
-            <Image src="/images/wide/window-hotel-booking.webp" alt="" width={1440} height={900} sizes="(max-width: 60rem) 100vw, 640px" />
+            <Image src="/images/portrait.webp" alt={`Portrait of ${owner.name}`} width={960} height={1200} sizes="(max-width: 60rem) 100vw, 520px" />
           </div>
           <div className={styles.aboutText}>
             <h2 id="about">Design and code, by the same hand</h2>
+            <p className={styles.name}>{owner.name} <span lang="th">{owner.nameThai}</span></p>
             <p className="lead">I’m interested in building digital experiences through thoughtful design and practical technology. In most of my projects I worked on both the interface design and the frontend.</p>
             <Link href="/about" className="link">More about me</Link>
           </div>

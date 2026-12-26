@@ -22,7 +22,7 @@ npx serve out      # preview the finished site
 
 ## Before publishing
 
-1. In `src/data/site.ts`, set `contact.email`. Add `links` or a `resume` file if you have them. Items left as `null` stay hidden, except email, which shows "Address to be added".
+1. `src/data/site.ts` holds the name and `contact.email`. Add `links` or a `resume` file if you have them. Items left as `null` stay hidden.
 2. Set the environment variable `NEXT_PUBLIC_SITE_URL` to the real address, for example `https://example.com`. Social previews, the sitemap and canonical links use it. Netlify and Vercel fill it in on their own.
 
 ## Where things live
