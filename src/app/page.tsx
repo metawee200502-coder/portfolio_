@@ -44,7 +44,7 @@ export default function HomePage() {
       <section className="section" aria-label="Introduction">
         <div className={`wrap ${styles.intro}`}>
           <p className={styles.statement}>
-            I like the point where a design decision becomes working code. BLUE NOIR collects seven academic projects made there, from a full-stack marketplace to a native iOS app.
+            I like the point where a design decision becomes working code. This portfolio collects seven academic projects made there, from a full-stack marketplace to a native iOS app.
           </p>
           <p className={styles.introSide}>Each project lists what I was responsible for, what the team shared, and where to see the source or the design.</p>
         </div>

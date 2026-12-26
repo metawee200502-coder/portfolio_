@@ -3,18 +3,18 @@ const host =
   process.env.URL ??
   (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined);
 
+export const owner = { name: "Metawee Maithong" };
+
 export const site = {
-  name: "BLUE NOIR",
+  name: owner.name,
   /** The word on the lobby doors when the site opens, and on the curtain on the way home. */
   opening: "PORTFOLIO",
-  title: "BLUE NOIR | Personal Developer Portfolio",
+  title: `${owner.name} | Personal Developer Portfolio`,
   description:
-    "BLUE NOIR — Personal Developer Portfolio. Exploring the intersection of thoughtful design and technology through web and mobile applications.",
+    "Personal developer portfolio of Metawee Maithong. Exploring the intersection of thoughtful design and technology through web and mobile applications.",
   /** Set NEXT_PUBLIC_SITE_URL to the full address, including any folder, before publishing. */
   url: host ?? "http://localhost:3000",
 };
-
-export const owner = { name: "Metawee Maithong" };
 
 /** Leave a value as null until it is confirmed. The pages adapt on their own. */
 export const contact: {

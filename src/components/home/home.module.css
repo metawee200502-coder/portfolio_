@@ -64,13 +64,13 @@
 @media (max-width: 59.99rem) {
   .hero { --scene-w: max(100vw, min(215vw, 75rem, 178svh)); --scene-h: calc(var(--scene-w) * 9 / 16); display: flex; flex-direction: column; height: auto; background: var(--deep); }
   .scene { position: relative; right: auto; bottom: auto; flex: none; left: max(100vw - var(--scene-w), 50vw - var(--scene-w) * 0.72); }
-  .hero::before { content: ""; position: absolute; inset: calc(var(--scene-h) * 0.74) 0 0; z-index: 1; pointer-events: none; background: linear-gradient(transparent, var(--deep) calc(var(--scene-h) * 0.2)); }
+  .hero::before { content: ""; position: absolute; inset: calc(var(--scene-h) * 0.84) 0 0; z-index: 1; pointer-events: none; background: linear-gradient(transparent, var(--deep) calc(var(--scene-h) * 0.12)); }
   .sky { bottom: auto; height: var(--scene-h); }
   .sky s:nth-of-type(n + 16) { display: none; }
   /* A finger needs more room than the window itself. The areas are as large as they can be without touching. */
   .window i { position: absolute; inset: -22% -62%; }
   .window:active::after { opacity: 1; background: radial-gradient(closest-side, rgb(246 226 186 / 0.75), rgb(238 214 168 / 0.22) 50%, transparent); }
-  .hint { display: block; order: 1; position: relative; z-index: 2; margin-top: calc(var(--scene-h) * -0.19); text-align: center; font-size: 0.875rem; color: var(--ivory); }
+  .hint { display: block; order: 1; position: relative; z-index: 2; margin-top: calc(var(--scene-h) * -0.135); text-align: center; font-size: 0.875rem; color: var(--ivory); }
   .copy { order: 2; height: auto; padding-block: 1.9rem 5.5rem; }
   .copy h1 { font-size: clamp(2.2rem, 9.2vw, 4rem); max-width: 9.2em; }
   .copy p { margin-top: 1rem; font-size: 1rem; }

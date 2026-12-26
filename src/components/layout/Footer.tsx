@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { contact, navigation, owner, site } from "@/data/site";
+import { contact, navigation, site } from "@/data/site";
 import { ExternalLink } from "./ExternalLink";
 import styles from "./layout.module.css";
 
@@ -9,7 +9,7 @@ export function Footer() {
       <div className={`wrap ${styles.footerInner}`}>
         <div>
           <Link href="/" className={styles.footerBrand}>{site.name}</Link>
-          <p>{owner.name}, personal developer portfolio</p>
+          <p>Personal developer portfolio</p>
         </div>
         <nav aria-label="Footer">
           <ul>

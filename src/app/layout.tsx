@@ -10,7 +10,7 @@ import { MidnightRadio } from "@/components/radio/MidnightRadio";
 import { projects } from "@/data/projects";
 import { navigation, owner, site } from "@/data/site";
 
-const shareImage = { url: "/images/og.jpg", width: 1200, height: 630, alt: "A grand hotel at blue hour with lit windows, titled BLUE NOIR" };
+const shareImage = { url: "/images/og.jpg", width: 1200, height: 630, alt: "A grand hotel at blue hour with lit windows, titled Metawee Maithong" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),

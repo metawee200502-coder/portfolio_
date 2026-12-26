@@ -1,4 +1,4 @@
-# BLUE NOIR
+# Metawee Maithong
 
 Personal developer portfolio. Next.js (App Router), TypeScript and CSS Modules, exported as a static site.
 

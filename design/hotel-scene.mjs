@@ -1,4 +1,4 @@
-// Draws the BLUE NOIR hotel facade as an SVG string. Seven windows are lit, one per project.
+// Draws the hotel facade as an SVG string. Seven windows are lit, one per project.
 // Run `node design/render-scene.mjs` to turn it into PNG files, then convert those to WebP.
 const W = 2400, H = 1350;
 const X0 = 1050, COL = 150, FLOOR = 172, TOP = 352, STREET = 1236;
@@ -75,8 +75,8 @@ function facade() {
     if (!door) s += `<path d="M${x - 6} ${gy + 66}h118l12 24h-142z" fill="#4b2b36"/><path d="M${x - 18} ${gy + 90}h142v5h-142z" fill="#371f28"/>`;
   }
   const ex = X0 + 22 + 4 * COL;
-  s += `<path d="M${ex - 26} ${gy + 58}h158l10 26h-178z" fill="#121b25"/><path d="M${ex - 36} ${gy + 84}h178v5h-178z" fill="#A8ADB2" opacity=".7"/>`;
-  s += `<text x="${ex + 53}" y="${gy + 78}" text-anchor="middle" font-family="Playfair Display Variable" font-size="19" letter-spacing="4.5" fill="#F1EBDD">BLUE NOIR</text>`;
+  s += `<path d="M${ex - 74} ${gy + 56}h254l10 28h-274z" fill="#121b25"/><path d="M${ex - 84} ${gy + 84}h274v5h-274z" fill="#A8ADB2" opacity=".7"/>`;
+  s += `<text x="${ex + 53}" y="${gy + 78}" text-anchor="middle" font-family="Playfair Display Variable" font-size="19" letter-spacing="2.6" fill="#F1EBDD">METAWEE MAITHONG</text>`;
   return s;
 }
 
