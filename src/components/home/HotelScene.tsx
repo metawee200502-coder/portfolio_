@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { ThemedImage } from "@/components/layout/ThemedImage";
 import { projects } from "@/data/projects";
 import styles from "./home.module.css";
 
@@ -9,7 +9,7 @@ export const windows = [
 ];
 
 export function HotelArtwork() {
-  return <Image src="/images/hotel.webp" alt="" width={2400} height={1350} sizes="(max-width: 60rem) 1440px, max(100vw, 178vh)" preload />;
+  return <ThemedImage src="/images/hotel.webp" alt="" width={2400} height={1350} sizes="(max-width: 60rem) 1440px, max(100vw, 178vh)" preload />;
 }
 
 /** The hotel facade. Seven windows are lit, and each one opens a project. */

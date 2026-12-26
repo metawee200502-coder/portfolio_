@@ -43,8 +43,19 @@ Then replace the contents of the `gh-pages` branch with `out/`, keeping the empt
 | Course records, GPAX, credits | `src/data/coursework.ts` |
 | Skills and where they were used | `src/data/skills.ts` |
 | Development notes | `src/data/archive.ts` |
+| Thai text | `src/data/th.ts` |
 | Midnight Radio tracks | `src/data/radio.ts` |
 | Colours, type and spacing | `src/app/globals.css` |
+
+### Thai and the red theme
+
+The header button switches between English and Thai, and the small dot next to the footer tagline switches between blue and wine red. Both choices are kept in the visitor's browser. English and blue are the defaults.
+
+Write text in English inside `<T>` or `<Title>` and add its Thai to `src/data/th.ts`. The build stops if a sentence has no Thai. Client components use `<Both en="" th="" />`. Image descriptions and page titles stay in English.
+
+Thai is set in Angsana New when the visitor's computer has it. It belongs to Microsoft and is not in this repository, so phones and other computers show Kinnari, a free typeface that looks close (`src/fonts/`, with its licence).
+
+The red palette is in `src/app/globals.css` under `html[data-theme="red"]`. Artwork shown with `<ThemedImage>` needs a `name-red.webp` next to `name.webp`.
 
 ### Screenshots
 

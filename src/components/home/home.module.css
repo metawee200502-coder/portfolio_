@@ -8,14 +8,14 @@
 .sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; display: none; }
 :global(.motion) .sky { display: block; }
 .sky s { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: var(--ivory); animation: twinkle ease-in-out infinite; }
-.sky u { position: absolute; left: -60%; bottom: 2%; width: 160%; height: 34%; background: radial-gradient(closest-side, rgb(182 196 212 / 0.3), transparent) 0 50% / 45% 100% repeat-x, radial-gradient(closest-side, rgb(182 196 212 / 0.22), transparent) 60% 70% / 38% 70% repeat-x; animation: mist 34s linear infinite alternate; }
+.sky u { position: absolute; left: -60%; bottom: 2%; width: 160%; height: 34%; background: radial-gradient(closest-side, rgb(var(--mist) / 0.3), transparent) 0 50% / 45% 100% repeat-x, radial-gradient(closest-side, rgb(var(--mist) / 0.22), transparent) 60% 70% / 38% 70% repeat-x; animation: mist 34s linear infinite alternate; }
 .sky u + u { bottom: 14%; height: 26%; opacity: 0.7; animation-duration: 52s; animation-direction: alternate-reverse; }
 @keyframes twinkle { 50% { opacity: 0.12; } }
 @keyframes mist { to { transform: translateX(36%); } }
 .hero::after { content: ""; position: absolute; inset: auto 0 0; height: 7rem; background: linear-gradient(transparent, var(--deep)); pointer-events: none; }
 
 .window { position: absolute; width: 2.583%; height: 8.296%; }
-.window::before { content: ""; position: absolute; inset: 0; background: #16222e; opacity: 0; animation: lights-on 0.9s calc(var(--door, 0s) + 0.5s + var(--order) * 0.22s) steps(3, jump-none) both; }
+.window::before { content: ""; position: absolute; inset: 0; background: var(--unlit); opacity: 0; animation: lights-on 0.9s calc(var(--door, 0s) + 0.5s + var(--order) * 0.22s) steps(3, jump-none) both; }
 /* The first animation stays in the list, so the light does not switch on again when a guest leaves. */
 .window[data-guest]::before { animation: lights-on 0.9s calc(var(--door, 0s) + 0.5s + var(--order) * 0.22s) steps(3, jump-none) both, guest 5s ease-in-out; }
 @keyframes guest { 0%, 100% { opacity: 0; } 12%, 40% { opacity: 0.82; } 55%, 88% { opacity: 0.12; } }
@@ -32,6 +32,7 @@
 .copy h1 { font-size: clamp(2.6rem, 4.35vw, 5rem); max-width: 7.7em; }
 .copy p { max-width: 25rem; margin-top: 1.6rem; color: #d3d0c9; font-size: 1.1rem; }
 .copy .heroActions { margin-top: 2.3rem; }
+@media (min-width: 60rem) { :global(html[data-lang="th"]) .copy h1 { font-size: clamp(2.4rem, 3.75vw, 4.4rem); } }
 
 .hint { display: none; }
 
@@ -42,7 +43,7 @@
 .board > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.8rem; }
 .board dt { color: var(--silver); }
 .board dd { display: flex; gap: 5px; perspective: 400px; }
-.board [data-digit] { position: relative; display: grid; place-content: center; width: clamp(2.9rem, 5vw, 4.4rem); aspect-ratio: 3 / 4; border-radius: 6px; background: linear-gradient(#26384b 50%, #1b2a3a 50%); border: 1px solid var(--line); color: var(--ivory); font: 400 clamp(2.1rem, 3.8vw, 3.4rem)/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+.board [data-digit] { position: relative; display: grid; place-content: center; width: clamp(2.9rem, 5vw, 4.4rem); aspect-ratio: 3 / 4; border-radius: 6px; background: linear-gradient(var(--flap) 50%, var(--flap-low) 50%); border: 1px solid var(--line); color: var(--ivory); font: 400 clamp(2.1rem, 3.8vw, 3.4rem)/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
 .board [data-digit]::after { content: ""; position: absolute; inset: calc(50% - 1px) 0 auto; height: 2px; background: var(--deep); }
 .sectionHead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 2rem; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); }
 

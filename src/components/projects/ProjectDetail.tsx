@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { T } from "@/components/i18n/T";
 import { ExternalLink } from "@/components/layout/ExternalLink";
 import { Title } from "@/components/motion/Title";
 import { coursesFor } from "@/data/coursework";
@@ -14,7 +15,7 @@ function Links({ project }: { project: Project }) {
   return (
     <div className="actions">
       {project.links.map((link) => (
-        <ExternalLink key={link.href} href={link.href} className="button" context={project.name}>{linkLabels[link.kind]}</ExternalLink>
+        <ExternalLink key={link.href} href={link.href} className="button" context={project.name}><T>{linkLabels[link.kind]}</T></ExternalLink>
       ))}
     </div>
   );
@@ -30,8 +31,8 @@ export function ProjectDetail({ project }: { project: Project }) {
   return (
     <article>
       <header className={`wrap page-head ${styles.detailHead}`}>
-        <Title as="h1">{project.name}</Title>
-        <p className="lead">{project.summary}</p>
+        <Title as="h1" isName>{project.name}</Title>
+        <p className="lead"><T>{project.summary}</T></p>
         <Links project={project} />
       </header>
 
@@ -50,8 +51,8 @@ export function ProjectDetail({ project }: { project: Project }) {
           <div>
             <Title id="overview">Overview</Title>
             <div className={`prose ${styles.overviewText}`}>
-              {project.overview.map((text) => <p key={text}>{text}</p>)}
-              {project.scopeNote && <p className={styles.note}>{project.scopeNote}</p>}
+              {project.overview.map((text) => <p key={text}><T>{text}</T></p>)}
+              {project.scopeNote && <p className={styles.note}><T>{project.scopeNote}</T></p>}
             </div>
           </div>
           <ProjectMetadata project={project} />
@@ -62,8 +63,8 @@ export function ProjectDetail({ project }: { project: Project }) {
         <div className={`wrap ${styles.twoCol}`}>
           <Title id="role">My role</Title>
           <div>
-            <ul className={styles.roles}>{project.role.map((item) => <li key={item}>{item}</li>)}</ul>
-            {project.roleNote && <p className={styles.note}>{project.roleNote}</p>}
+            <ul className={styles.roles}>{project.role.map((item) => <li key={item}><T>{item}</T></li>)}</ul>
+            {project.roleNote && <p className={styles.note}><T>{project.roleNote}</T></p>}
           </div>
         </div>
       </section>
@@ -74,17 +75,17 @@ export function ProjectDetail({ project }: { project: Project }) {
           <div className={styles.featureGroups}>
             {project.ai && (
               <div>
-                <h3>AI features</h3>
+                <h3><T>AI features</T></h3>
                 <dl className={styles.ai}>
-                  {project.ai.items.map((item) => <div key={item.name}><dt>{item.name}</dt><dd>{item.body}</dd></div>)}
+                  {project.ai.items.map((item) => <div key={item.name}><dt>{item.name}</dt><dd><T>{item.body}</T></dd></div>)}
                 </dl>
-                <p className={styles.note}>{project.ai.note}</p>
+                <p className={styles.note}><T>{project.ai.note}</T></p>
               </div>
             )}
             {project.features.map((group, position) => (
               <div key={group.title ?? position}>
-                {(group.title || project.ai) && <h3>{group.title ?? "Marketplace"}</h3>}
-                <ul className={styles.features}>{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
+                {(group.title || project.ai) && <h3><T>{group.title ?? "Marketplace"}</T></h3>}
+                <ul className={styles.features}>{group.items.map((item) => <li key={item}><T>{item}</T></li>)}</ul>
               </div>
             ))}
           </div>
@@ -97,7 +98,7 @@ export function ProjectDetail({ project }: { project: Project }) {
           <div className={styles.stack}>
             {project.stack.map((group, position) => (
               <div key={group.title ?? position}>
-                {group.title && <h3>{group.title}</h3>}
+                {group.title && <h3><T>{group.title}</T></h3>}
                 <ul>{group.items.map((item) => <li key={item}>{item}</li>)}</ul>
               </div>
             ))}
@@ -110,8 +111,8 @@ export function ProjectDetail({ project }: { project: Project }) {
 
       <nav className={`ruled ${styles.pager}`} aria-label="More projects">
         <div className="wrap">
-          <Link href={`/works/${previous.id}`} rel="prev"><span>Previous project</span><strong>{previous.name}</strong></Link>
-          <Link href={`/works/${next.id}`} rel="next"><span>Next project</span><strong>{next.name}</strong></Link>
+          <Link href={`/works/${previous.id}`} rel="prev"><span><T>Previous project</T></span><strong>{previous.name}</strong></Link>
+          <Link href={`/works/${next.id}`} rel="next"><span><T>Next project</T></span><strong>{next.name}</strong></Link>
         </div>
       </nav>
     </article>

@@ -4,6 +4,9 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import styles from "./motion.module.css";
 
+/** English and Thai name of each page, by address. */
+type Labels = Record<string, [en: string, th: string]>;
+
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 /** The address as the site knows it: no hosting folder and no slash at the end. */
 const route = (path: string) => (path.startsWith(base) ? path.slice(base.length) : path).replace(/\/$/, "") || "/";
@@ -35,7 +38,7 @@ function useReveals(pathname: string, turning: React.RefObject<boolean>) {
 }
 
 /** A burgundy curtain with the name of the next page, shown between pages. */
-function usePageTurn(pathname: string, curtain: React.RefObject<HTMLDivElement | null>, turning: React.RefObject<boolean>, labels: Record<string, string>) {
+function usePageTurn(pathname: string, curtain: React.RefObject<HTMLDivElement | null>, turning: React.RefObject<boolean>, labels: Labels) {
   const router = useRouter();
 
   useEffect(() => {
@@ -49,7 +52,7 @@ function usePageTurn(pathname: string, curtain: React.RefObject<HTMLDivElement |
       event.preventDefault();
       if (turning.current) return;
       turning.current = true;
-      sheet.firstElementChild!.textContent = labels[route(link.pathname)] ?? "";
+      sheet.firstElementChild!.textContent = labels[route(link.pathname)]?.[root().dataset.lang === "th" ? 1 : 0] ?? "";
       sheet.dataset.state = "closing";
       const href = route(link.pathname) + link.search + link.hash;
       timers = [
@@ -117,7 +120,7 @@ function usePointer(lamp: React.RefObject<HTMLDivElement | null>) {
 }
 
 /** Everything that moves across the whole site. `labels` maps each address to the name on the curtain. */
-export function MotionLayer({ labels, name, owner }: { labels: Record<string, string>; name: string; owner: string }) {
+export function MotionLayer({ labels, name, owner }: { labels: Labels; name: string; owner: string }) {
   const pathname = usePathname();
   const curtain = useRef<HTMLDivElement>(null);
   const lamp = useRef<HTMLDivElement>(null);

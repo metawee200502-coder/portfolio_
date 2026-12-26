@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { T } from "@/components/i18n/T";
 import { skillCategories } from "@/data/skills";
 import { SkillCategory } from "./SkillCategory";
 import styles from "./skills.module.css";
@@ -10,7 +11,7 @@ export function SkillSection({ preview = false }: { preview?: boolean }) {
     <dl className={styles.index}>
       {skillCategories.map((category) => (
         <div key={category.id}>
-          <dt><Link href={`/expertise#${category.id}`}>{category.name}</Link></dt>
+          <dt><Link href={`/expertise#${category.id}`}><T>{category.name}</T></Link></dt>
           <dd>{category.groups.flatMap((group) => group.skills.map((skill) => skill.name)).join(", ")}</dd>
         </div>
       ))}

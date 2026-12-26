@@ -1,10 +1,10 @@
 /* Skill lights */
 .lights { display: grid; margin-bottom: clamp(2.5rem, 5vw, 4.5rem); gap: 1.75rem clamp(1.5rem, 4vw, 4rem); align-items: center; }
-.facade { position: relative; overflow: hidden; aspect-ratio: 47 / 31.5; border: 1px solid var(--line); border-radius: 6px; background: #16222e; }
+.facade { position: relative; overflow: hidden; aspect-ratio: 47 / 31.5; border: 1px solid var(--line); border-radius: 6px; background: var(--unlit); }
 .facade > div { position: absolute; aspect-ratio: 16 / 9; }
 .facade img { width: 100%; height: 100%; max-width: none; }
 .facade a { position: absolute; width: 2.583%; height: 8.296%; }
-.facade a::before { content: ""; position: absolute; inset: 0; background: #16222e; opacity: 0.9; transition: opacity 0.7s; }
+.facade a::before { content: ""; position: absolute; inset: 0; background: var(--unlit); opacity: 0.9; transition: opacity 0.7s; }
 .facade a::after { content: ""; position: absolute; inset: -75% -150%; pointer-events: none; background: radial-gradient(closest-side, rgb(246 226 186 / 0.6), rgb(238 214 168 / 0.16) 50%, transparent); opacity: 0; transition: opacity 0.9s; }
 .facade a[data-on]::before { opacity: 0; }
 .facade a[data-on]::after { opacity: 1; }

@@ -1,24 +1,24 @@
 "use client";
 
 import { useId, useState } from "react";
+import { Both } from "@/components/i18n/Both";
 import styles from "./projects.module.css";
 
-/** A room key that slides out of a project image with my role. Year 3, Semester 1 is room 301. */
-export function RoomKey({ project, period, role }: { project: string; period: string; role: string[] }) {
+/** A room key that slides out of a project image with my role. */
+export function RoomKey({ project, period, room, role }: { project: string; period: React.ReactNode; room: string; role: React.ReactNode[] }) {
   const [open, setOpen] = useState(false);
   const id = useId();
-  const [year, semester] = period.match(/\d/g) ?? [];
 
   return (
     <div className={styles.keyBox}>
       <div id={id} className={styles.key} data-open={open}>
-        <strong>{year}0{semester}</strong>
+        <strong>{room}</strong>
         <span>{period}</span>
-        <p>My role</p>
-        <ul>{role.map((item) => <li key={item}>{item}</li>)}</ul>
+        <p><Both en="My role" th="หน้าที่ของฉัน" /></p>
+        <ul>{role.map((item, index) => <li key={index}>{item}</li>)}</ul>
       </div>
       <button type="button" className={styles.keyButton} aria-expanded={open} aria-controls={id} onClick={() => setOpen(!open)}>
-        {open ? "Close" : "My role"}<span className="sr-only"> in {project}</span>
+        {open ? <Both en="Close" th="ปิด" /> : <Both en="My role" th="หน้าที่ของฉัน" />}<span className="sr-only"> <Both en="in" th="ใน" /> {project}</span>
       </button>
     </div>
   );

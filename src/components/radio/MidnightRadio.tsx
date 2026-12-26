@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { Both } from "@/components/i18n/Both";
 import { tracks } from "@/data/radio";
 import styles from "./radio.module.css";
 
@@ -40,14 +41,15 @@ export function MidnightRadio() {
 
   return (
     <aside className={styles.radio} aria-label="Midnight Radio" data-status={status}>
-      <button type="button" className={styles.play} onClick={toggle} disabled={offAir} aria-label={active ? "Pause Midnight Radio" : "Play Midnight Radio"}>
+      <button type="button" className={styles.play} onClick={toggle} disabled={offAir}>
+        <span className="sr-only">{active ? <Both en="Pause Midnight Radio" th="หยุด Midnight Radio" /> : <Both en="Play Midnight Radio" th="เล่น Midnight Radio" />}</span>
         <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
           {active ? <path d="M6 4h3v12H6zM11 4h3v12h-3z" /> : <path d="M6.5 3.8v12.4L16 10z" />}
         </svg>
       </button>
       <div className={styles.body}>
         <p className={styles.title} title={track && !offAir ? track.credit : undefined}>
-          {offAir ? "Midnight Radio is off air" : active && track ? track.title : "Midnight Radio"}
+          {offAir ? <Both en="Midnight Radio is off air" th="Midnight Radio ปิดสถานีอยู่" /> : active && track ? track.title : "Midnight Radio"}
         </p>
         <div className={styles.dial} aria-hidden="true"><span style={{ left: `${progress * 100}%` }} /></div>
       </div>

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import styles from "./home.module.css";
 
 /** Figures on a split-flap board. The page always holds the final numbers; only the turning is added here. */
-export function FlipBoard({ figures }: { figures: { value: number; label: string }[] }) {
+export function FlipBoard({ figures }: { figures: { value: number; label: React.ReactNode }[] }) {
   const board = useRef<HTMLDListElement>(null);
 
   useEffect(() => {
@@ -34,8 +34,8 @@ export function FlipBoard({ figures }: { figures: { value: number; label: string
 
   return (
     <dl ref={board} className={`wrap ${styles.board}`}>
-      {figures.map(({ value, label }) => (
-        <div key={label}>
+      {figures.map(({ value, label }, position) => (
+        <div key={position}>
           <dt>{label}</dt>
           <dd>
             <span className="sr-only">{value}</span>

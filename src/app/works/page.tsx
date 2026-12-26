@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { T } from "@/components/i18n/T";
 import { Title } from "@/components/motion/Title";
 import { ProjectGrid } from "@/components/projects/ProjectGrid";
 import styles from "@/components/projects/projects.module.css";
@@ -13,10 +14,10 @@ export default function WorksPage() {
     <>
       <header className="wrap page-head">
         <Title as="h1">Works</Title>
-        <p className="lead">Seven projects from three years of study, across web, mobile and system design.</p>
+        <p className="lead"><T>Seven projects from three years of study, across web, mobile and system design.</T></p>
         <nav className="actions" aria-label="On this page">
-          <a className="link" href="#featured">Featured works</a>
-          <a className="link" href="#archive">Project archive</a>
+          <a className="link" href="#featured"><T>Featured works</T></a>
+          <a className="link" href="#archive"><T>Project archive</T></a>
         </nav>
       </header>
       <section id="featured" className="section ruled" aria-label="Featured works">
@@ -37,8 +38,8 @@ export default function WorksPage() {
                 )}
                 <div className={styles.listText}>
                   <h3><Link className={styles.cardLink} href={`/works/${project.id}`}>{project.name}</Link></h3>
-                  <p>{project.summary}</p>
-                  <p className="mono">{project.period} / {project.mainTech.join(", ")}</p>
+                  <p><T>{project.summary}</T></p>
+                  <p className="mono"><T>{project.period}</T> / {project.mainTech.join(", ")}</p>
                 </div>
               </li>
             ))}

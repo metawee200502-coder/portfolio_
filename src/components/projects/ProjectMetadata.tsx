@@ -1,3 +1,4 @@
+import { T } from "@/components/i18n/T";
 import type { Project } from "@/data/projects";
 import styles from "./projects.module.css";
 
@@ -11,7 +12,7 @@ export function ProjectMetadata({ project }: { project: Project }) {
   ].filter((row): row is [string, string] => Boolean(row[1]));
   return (
     <dl className={styles.meta}>
-      {rows.map(([term, value]) => <div key={term}><dt>{term}</dt><dd>{value}</dd></div>)}
+      {rows.map(([term, value]) => <div key={term}><dt><T>{term}</T></dt><dd><T>{value}</T></dd></div>)}
     </dl>
   );
 }

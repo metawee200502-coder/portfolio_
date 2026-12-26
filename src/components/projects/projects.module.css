@@ -13,7 +13,7 @@
 .wideStage { position: relative; }
 .wideStage > div { border-radius: 6px; }
 .wideStage > div > img { width: 100%; border-radius: 6px; border: 1px solid var(--line); transition: filter 0.6s var(--ease); filter: brightness(0.86); }
-.overlay { position: absolute; right: clamp(1rem, 4%, 3rem); bottom: -2rem; width: 17%; min-width: 74px; border-radius: 10px; border: 1px solid var(--line-strong); box-shadow: 0 14px 34px rgb(5 9 14 / 0.45); }
+.overlay { position: absolute; right: clamp(1rem, 4%, 3rem); bottom: -2rem; width: 17%; min-width: 74px; border-radius: 10px; border: 1px solid var(--line-strong); box-shadow: 0 14px 34px rgb(var(--shadow) / 0.45); }
 /* Three phones in a frame, sized so the lowest one only just passes the bottom edge and is never cut. */
 .phoneStage { --frame: clamp(17rem, 34vw, 31rem); --top: clamp(1.4rem, 3.5vw, 3rem); display: grid; grid-template-columns: repeat(3, minmax(0, calc((var(--frame) - var(--top) - 1.7rem) * 0.45))); justify-content: space-evenly; gap: clamp(0.6rem, 1.6vw, 1.4rem); align-items: start; padding: var(--top) clamp(1rem, 3.5vw, 3rem) 0; height: var(--frame); overflow: visible; background: var(--navy); border: 1px solid var(--line); border-radius: 6px; }
 .phoneStage::after { visibility: hidden; }
@@ -31,7 +31,7 @@
 
 /* Room key */
 .keyBox { position: absolute; inset: 0; z-index: 4; overflow: hidden; border-radius: 6px; pointer-events: none; }
-.key { position: absolute; left: clamp(0.75rem, 2.5vw, 2rem); bottom: 0; width: min(17rem, calc(100% - 1.5rem)); padding: 2.4rem 1.4rem 4.3rem; background: linear-gradient(135deg, #7a4654, var(--burgundy) 45%, #57303b); border: 1px solid rgb(241 235 221 / 0.3); border-bottom: 0; border-radius: 12px 12px 0 0; color: var(--ivory); translate: 0 105%; visibility: hidden; transition: translate 0.75s var(--ease), visibility 0s 0.75s; box-shadow: 0 -14px 40px rgb(5 9 14 / 0.5); pointer-events: auto; font-size: 0.92rem; line-height: 1.5; }
+.key { position: absolute; left: clamp(0.75rem, 2.5vw, 2rem); bottom: 0; width: min(17rem, calc(100% - 1.5rem)); padding: 2.4rem 1.4rem 4.3rem; background: linear-gradient(135deg, var(--key-light), var(--burgundy) 45%, var(--key-dark)); border: 1px solid rgb(241 235 221 / 0.3); border-bottom: 0; border-radius: 12px 12px 0 0; color: var(--ivory); translate: 0 105%; visibility: hidden; transition: translate 0.75s var(--ease), visibility 0s 0.75s; box-shadow: 0 -14px 40px rgb(var(--shadow) / 0.5); pointer-events: auto; font-size: 0.92rem; line-height: 1.5; }
 .key[data-open="true"] { translate: 0; visibility: visible; transition: translate 0.75s var(--ease); }
 .key::before { content: ""; position: absolute; top: 0.9rem; left: 50%; width: 1.1rem; height: 1.1rem; margin-left: -0.55rem; border-radius: 50%; background: var(--deep); border: 2px solid var(--silver); }
 .key strong { display: block; font: 400 2.9rem/1 var(--serif); font-variant-numeric: lining-nums; }
@@ -129,5 +129,6 @@
   .courses tbody th { order: -1; font-size: 1.05rem; }
   .courses tbody th, .courses td, .courses .grade { padding: 0; border: 0; }
   .courses td::before { content: attr(data-label) ": "; font: 400 0.875rem/1.6 var(--sans); color: var(--silver); }
+  :global(html[data-lang="th"]) .courses td::before { content: attr(data-label-th) ": "; }
   .courses .grade { font-size: 1.25rem; }
 }

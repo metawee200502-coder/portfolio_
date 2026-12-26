@@ -31,9 +31,9 @@ export const contact: {
 };
 
 export const navigation = [
-  { label: "Works", href: "/works" },
-  { label: "Expertise", href: "/expertise" },
-  { label: "About", href: "/about" },
-  { label: "Archive", href: "/archive" },
-  { label: "Contact", href: "/contact" },
+  { label: "Works", thai: "ผลงาน", href: "/works" },
+  { label: "Expertise", thai: "ความเชี่ยวชาญ", href: "/expertise" },
+  { label: "About", thai: "เกี่ยวกับฉัน", href: "/about" },
+  { label: "Archive", thai: "คลังข้อมูล", href: "/archive" },
+  { label: "Contact", thai: "ติดต่อ", href: "/contact" },
 ];

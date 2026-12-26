@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ExternalLink } from "@/components/layout/ExternalLink";
+import { T } from "@/components/i18n/T";
 import { Title } from "@/components/motion/Title";
 import { notes } from "@/data/archive";
 import { getProject, linkLabels, projects } from "@/data/projects";
@@ -13,7 +14,7 @@ export default function ArchivePage() {
     <>
       <header className="wrap page-head">
         <Title as="h1">Digital archive</Title>
-        <p className="lead">Notes from the work, and the source material behind every project.</p>
+        <p className="lead"><T>Notes from the work, and the source material behind every project.</T></p>
       </header>
       <section className="section ruled" aria-labelledby="notes">
         <div className="wrap">
@@ -21,8 +22,8 @@ export default function ArchivePage() {
           <div className={styles.notes}>
             {notes.map((note) => (
               <article key={note.title}>
-                <h3>{note.title}</h3>
-                <p>{note.body}</p>
+                <h3><T>{note.title}</T></h3>
+                <p><T>{note.body}</T></p>
                 <Link className="link" href={`/works/${note.projectId}`}>{getProject(note.projectId).name}</Link>
               </article>
             ))}
@@ -37,7 +38,7 @@ export default function ArchivePage() {
               <li key={project.id}>
                 <h3>{project.name}</h3>
                 <div className={styles.links}>
-                  {project.links.map((link) => <ExternalLink key={link.href} href={link.href} context={project.name}>{linkLabels[link.kind]}</ExternalLink>)}
+                  {project.links.map((link) => <ExternalLink key={link.href} href={link.href} context={project.name}><T>{linkLabels[link.kind]}</T></ExternalLink>)}
                 </div>
               </li>
             ))}

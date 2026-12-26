@@ -1,3 +1,13 @@
+/*
+ * Thai letters. Angsana New belongs to Microsoft and cannot be shipped with the site, so it is used from the
+ * visitor's own computer when it is installed. Everyone else gets Kinnari, a free typeface close to it.
+ * Angsana New is drawn small; 147% matches it to Kinnari.
+ */
+@font-face { font-family: "Angsana Local"; src: local("Angsana New"), local("AngsanaNew"), local("AngsanaUPC"); size-adjust: 147%; unicode-range: U+0E00-0E7F; }
+@font-face { font-family: "Angsana Local"; font-weight: 700; src: local("Angsana New Bold"), local("AngsanaNew-Bold"), local("AngsanaUPC Bold"); size-adjust: 147%; unicode-range: U+0E00-0E7F; }
+@font-face { font-family: "Kinnari Thai"; src: url("../fonts/kinnari-thai.woff2") format("woff2"); font-display: swap; unicode-range: U+0E00-0E7F; }
+@font-face { font-family: "Kinnari Thai"; font-weight: 700; src: url("../fonts/kinnari-thai-bold.woff2") format("woff2"); font-display: swap; unicode-range: U+0E00-0E7F; }
+
 :root {
   --navy: #172536;
   --deep: #101923;
@@ -7,12 +17,22 @@
   --silver: #a8adb2;
   --ivory: #f1ebdd;
   --muted: #b6b3ae;
-  --line: rgb(168 173 178 / 0.22);
-  --line-strong: rgb(168 173 178 / 0.5);
+  --silver-rgb: 168 173 178;
+  --mist: 182 196 212;
+  --shadow: 5 9 14;
+  --door: #131e2b;
+  --unlit: #16222e;
+  --flap: #26384b;
+  --flap-low: #1b2a3a;
+  --hover: #223346;
+  --key-light: #7a4654;
+  --key-dark: #57303b;
+  --line: rgb(var(--silver-rgb) / 0.22);
+  --line-strong: rgb(var(--silver-rgb) / 0.5);
 
-  --serif: "Playfair Display Variable", Georgia, serif;
-  --sans: "Plus Jakarta Sans Variable", system-ui, sans-serif;
-  --mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --serif: "Playfair Display Variable", "Angsana Local", "Kinnari Thai", Georgia, serif;
+  --sans: "Plus Jakarta Sans Variable", "Angsana Local", "Kinnari Thai", system-ui, sans-serif;
+  --mono: "JetBrains Mono Variable", "Angsana Local", "Kinnari Thai", ui-monospace, monospace;
 
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --section: clamp(5rem, 11vw, 9.5rem);
@@ -20,6 +40,35 @@
   --ease: cubic-bezier(0.22, 0.7, 0.25, 1);
   color-scheme: dark;
 }
+
+/* Wine red, chosen with the dot in the footer. Same lightness as the blue, new hue. */
+html[data-theme="red"] {
+  --navy: #34141b;
+  --deep: #1b0a0f;
+  --surface: #3c1a21;
+  --dusty: #94666c;
+  --burgundy: #7f2130;
+  --silver: #bba9a6;
+  --muted: #c2b3ac;
+  --silver-rgb: 184 171 172;
+  --mist: 221 183 186;
+  --shadow: 16 5 7;
+  --door: #290e14;
+  --unlit: #351318;
+  --flap: #542129;
+  --flap-low: #42171e;
+  --hover: #4f1d25;
+  --key-light: #8f2f3e;
+  --key-dark: #5c1521;
+}
+html[data-theme="red"] .for-blue, html:not([data-theme="red"]) .for-red { display: none; }
+
+/* Both languages are in every page; this shows one of them. */
+html:not([data-lang="th"]) [data-l="th"], html[data-lang="th"] [data-l="en"] { display: none; }
+/* Thai marks sit above and below the letters, so lines need more room and no letter spacing. */
+html[data-lang="th"] :is(h1, h2, h3) { line-height: 1.42; letter-spacing: 0; }
+html[data-lang="th"] body { line-height: 1.8; }
+[data-l="th"] .word { padding-block: 0.3em; margin-block: -0.3em; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { background: var(--deep); scroll-padding-top: calc(var(--header) + 1rem); -webkit-text-size-adjust: 100%; }
@@ -56,7 +105,7 @@ body::after {
   border: 1px solid var(--line-strong); border-radius: 4px; color: var(--ivory); font-weight: 500; font-size: 0.95rem;
   transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), color 0.3s var(--ease);
 }
-.button:hover { background: #223346; border-color: var(--silver); }
+.button:hover { background: var(--hover); border-color: var(--silver); }
 .link { color: var(--ivory); background: linear-gradient(var(--silver), var(--silver)) 0 100% / 100% 1px no-repeat; padding-bottom: 0.2em; transition: background-size 0.4s var(--ease); }
 .link:hover, a:hover > .link { background-size: 0 1px; background-position: 100% 100%; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }

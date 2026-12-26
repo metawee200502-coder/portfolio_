@@ -1,8 +1,9 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
+import { Both } from "@/components/i18n/Both";
+import { ThemedImage } from "@/components/layout/ThemedImage";
 import type { ProjectId } from "@/data/projects";
 import styles from "./skills.module.css";
 
@@ -25,14 +26,14 @@ export function SkillLights({ skills, rooms, initial }: { skills: { name: string
     <div className={styles.lights}>
       <div className={styles.facade}>
         <div style={frame}>
-          <Image src="/images/hotel.webp" alt="" width={2400} height={1350} sizes="1440px" />
+          <ThemedImage src="/images/hotel.webp" alt="" width={2400} height={1350} sizes="1440px" />
           {rooms.map((room) => (
             <Link key={room.id} href={`/works/${room.id}`} aria-label={room.name} title={room.name} data-on={lit.includes(room.id) || undefined} style={{ left: `${room.left}%`, top: `${room.top}%` }} />
           ))}
         </div>
       </div>
       <div className={styles.desk}>
-        <p className={styles.deskTitle} id="skill-lights">Choose a skill. The lit rooms used it.</p>
+        <p className={styles.deskTitle} id="skill-lights"><Both en="Choose a skill. The lit rooms used it." th="เลือกทักษะ แล้วห้องที่ใช้ทักษะนั้นจะเปิดไฟ" /></p>
         <div className={styles.chips} role="group" aria-labelledby="skill-lights">
           {skills.map(({ name }) => <button key={name} type="button" aria-pressed={name === chosen} onClick={() => setChosen(name)}>{name}</button>)}
         </div>

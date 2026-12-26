@@ -1,3 +1,4 @@
+import { T } from "@/components/i18n/T";
 import { Title } from "@/components/motion/Title";
 import { SkillLightsPanel } from "@/components/skills/SkillLightsPanel";
 import { SkillSection } from "@/components/skills/SkillSection";
@@ -10,7 +11,7 @@ export default function ExpertisePage() {
     <>
       <header className="wrap page-head">
         <Title as="h1">Technical expertise</Title>
-        <p className="lead">No percentages. Each skill says how I have used it, and links to the project where that is confirmed.</p>
+        <p className="lead"><T>No percentages. Each skill says how I have used it, and links to the project where that is confirmed.</T></p>
       </header>
       <div className="wrap" style={{ paddingBottom: "var(--section)" }}><SkillLightsPanel /><SkillSection /></div>
     </>

@@ -3,6 +3,7 @@ import "@fontsource-variable/playfair-display";
 import "@fontsource-variable/plus-jakarta-sans";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
+import { T } from "@/components/i18n/T";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MotionLayer } from "@/components/motion/MotionLayer";
@@ -26,23 +27,23 @@ export const viewport: Viewport = { themeColor: "#101923", colorScheme: "dark" }
 
 /** Names shown on the curtain between pages. */
 const labels = Object.fromEntries([
-  ["/", site.opening],
-  ...navigation.map(({ href, label }) => [href, label]),
-  ...projects.map(({ id, name }) => [`/works/${id}`, name]),
+  ["/", [site.opening, site.opening]],
+  ...navigation.map(({ href, label, thai }) => [href, [label, thai]]),
+  ...projects.map(({ id, name }) => [`/works/${id}`, [name, name]]),
 ]);
 
 /**
- * Runs before the first paint. Nothing is hidden unless motion is on, and content comes back
+ * Runs before the first paint. It restores the chosen language and colour. Nothing is hidden unless motion is on, and content comes back
  * by itself if the page scripts never start.
  */
-const motionScript = `(function(h){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;h.classList.add("motion");try{if(!sessionStorage.getItem("arrived")){sessionStorage.setItem("arrived","1");h.classList.add("arriving")}}catch(e){}setTimeout(function(){if(!("ready" in h.dataset))h.classList.remove("motion")},6000)})(document.documentElement)`;
+const startScript = `(function(h){try{var l=localStorage.getItem("lang"),t=localStorage.getItem("theme");if(l==="th"){h.dataset.lang=l;h.lang=l}if(t==="red")h.dataset.theme=t}catch(e){}if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;h.classList.add("motion");try{if(!sessionStorage.getItem("arrived")){sessionStorage.setItem("arrived","1");h.classList.add("arriving")}}catch(e){}setTimeout(function(){if(!("ready" in h.dataset))h.classList.remove("motion")},6000)})(document.documentElement)`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: motionScript }} />
-        <a className="skip" href="#main">Skip to content</a>
+        <script dangerouslySetInnerHTML={{ __html: startScript }} />
+        <a className="skip" href="#main"><T>Skip to content</T></a>
         <Header />
         <main id="main" tabIndex={-1} style={{ outline: "none" }}>{children}</main>
         <Footer />

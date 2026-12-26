@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { T } from "@/components/i18n/T";
 import { phonesOf, type Project } from "@/data/projects";
 import { RoomKey } from "./RoomKey";
 import styles from "./projects.module.css";
@@ -25,23 +26,26 @@ function Visual({ project, layout }: { project: Project; layout: CardLayout }) {
   );
 }
 
+/** Year 3, Semester 1 is room 301. */
+const roomNumber = (period: string) => (period.match(/\d/g) ?? []).join("0");
+
 /** One featured project. The layout changes with the kind of screens the project has. */
 export function ProjectCard({ project, layout, headingLevel: Heading = "h3" }: { project: Project; layout: CardLayout; headingLevel?: "h2" | "h3" }) {
   return (
     <article className={styles.card} data-layout={layout} data-tilts>
       <div className={styles.stage} data-reveal>
         <Visual project={project} layout={layout} />
-        <RoomKey project={project.name} period={project.period} role={project.role} />
+        <RoomKey project={project.name} period={<T>{project.period}</T>} room={roomNumber(project.period)} role={project.role.map((item) => <T key={item}>{item}</T>)} />
       </div>
       <div className={styles.cardText}>
         <Heading><Link href={`/works/${project.id}`} className={styles.cardLink}>{project.name}</Link></Heading>
-        <p>{project.summary}</p>
+        <p><T>{project.summary}</T></p>
         <dl className={styles.cardFacts}>
-          <div><dt className="sr-only">Category</dt><dd>{project.category}</dd></div>
-          <div><dt className="sr-only">Academic period</dt><dd>{project.period}</dd></div>
-          <div><dt className="sr-only">Main technologies</dt><dd>{project.mainTech.join(", ")}</dd></div>
+          <div><dt className="sr-only"><T>Category</T></dt><dd><T>{project.category}</T></dd></div>
+          <div><dt className="sr-only"><T>Academic period</T></dt><dd><T>{project.period}</T></dd></div>
+          <div><dt className="sr-only"><T>Main technologies</T></dt><dd>{project.mainTech.join(", ")}</dd></div>
         </dl>
-        <span className={`link ${styles.view}`} aria-hidden="true">View project</span>
+        <span className={`link ${styles.view}`} aria-hidden="true"><T>View project</T></span>
       </div>
     </article>
   );
