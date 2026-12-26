@@ -3,4 +3,4 @@
 :HL["/portfolio_/_next/static/chunks/1xa4dny4ildz6.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"expertise","h":64,"c":"$Q2"}]]
-0:{"b":"YX9N1fkf9KnJJn9zgDOoL","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"V64U6j05T68-RofjDXfaK","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
