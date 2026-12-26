@@ -27,7 +27,7 @@ export default function WorksPage() {
           <ul className={styles.list}>
             {archiveProjects.map((project) => (
               <li key={project.id}>
-                <Image src={project.cover.src} alt="" width={1440} height={900} sizes="(max-width: 40rem) 100vw, 240px" />
+                <Image src={project.thumbnail ?? project.cover.src} alt="" width={1440} height={900} sizes="(max-width: 40rem) 100vw, 240px" />
                 <div className={styles.listText}>
                   <h3><Link className={styles.cardLink} href={`/works/${project.id}`}>{project.name}</Link></h3>
                   <p>{project.summary}</p>

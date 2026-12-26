@@ -27,6 +27,8 @@ export type Project = {
   ai?: { note: string; items: { name: string; body: string }[] };
   scopeNote?: string;
   cover: { src: string; alt: string; illustration?: boolean };
+  /** Wide image for the Works archive list. Needed when the cover is a phone screen. */
+  thumbnail?: string;
   gallery: { title?: string; images: ProjectImage[] }[];
   galleryNote?: string;
   links: ProjectLink[];
@@ -236,9 +238,24 @@ export const projects: Project[] = [
     stackTitle: "Technology Stack",
     stack: [{ items: ["Swift", "SwiftUI"] }],
     mainTech: ["Swift", "SwiftUI"],
-    features: [{ items: ["Report lost items", "Discover found items", "Login", "Filters"] }],
-    cover: { src: wide("window-sut-findback"), alt: "", illustration: true },
-    gallery: [],
+    features: [{ items: ["Report lost items", "Discover found items", "Login", "Filters", "Item locations on a map", "Chat with the person who posted", "Notifications", "Admin dashboard"] }],
+    cover: { src: phone("sut-findback-home"), alt: "SUT FindBack home screen with a grid of found items" },
+    thumbnail: wide("sut-findback"),
+    gallery: [
+      {
+        images: [
+          { src: phone("sut-findback-welcome"), alt: "SUT FindBack launch screen with the Find@SUT logo", caption: "Launch", kind: "phone" },
+          { src: phone("sut-findback-login"), alt: "Login screen with email or username and password fields", caption: "Login", kind: "phone" },
+          { src: phone("sut-findback-home"), alt: "Home screen with found items, their status, place and date", caption: "Found items", kind: "phone" },
+          { src: phone("sut-findback-filter"), alt: "Filter panel with post status, item type, place and date", caption: "Filters", kind: "phone" },
+          { src: phone("sut-findback-item"), alt: "Found item page with a photo, details and a button to contact the person who posted", caption: "Item details", kind: "phone" },
+          { src: phone("sut-findback-map"), alt: "Item page scrolled to a campus map showing where the item was found", caption: "Location on the map", kind: "phone" },
+          { src: phone("sut-findback-chat"), alt: "Chat about a lost item, with the item card at the top", caption: "Chat", kind: "phone" },
+          { src: phone("sut-findback-admin"), alt: "Admin dashboard with totals for posts, users and pending reports", caption: "Admin dashboard", kind: "phone" },
+        ],
+      },
+    ],
+    galleryNote: "Captured from the team's demo video of the app. The interface is in Thai.",
     links: [{ kind: "figma", href: "https://www.figma.com/design/M9eHV015jq4SJR1Bv5J1hD/ios?node-id=83-780&t=mI0ZuaOTuoh46KIw-1" }],
   },
   {
