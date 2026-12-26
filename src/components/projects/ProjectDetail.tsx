@@ -10,6 +10,7 @@ import { ProjectMetadata } from "./ProjectMetadata";
 import styles from "./projects.module.css";
 
 function Links({ project }: { project: Project }) {
+  if (!project.links.length) return null;
   return (
     <div className="actions">
       {project.links.map((link) => (

@@ -20,6 +20,16 @@ npx serve out      # preview the finished site
 
 `out/` can be hosted on Netlify, Vercel, Cloudflare Pages or any static host. Opening `out/index.html` by double-clicking will not work, because the pages need a web server.
 
+## GitHub Pages
+
+The live site is https://metawee200502-coder.github.io/portfolio_/. It is served from the `gh-pages` branch, which holds only the finished build. Pushing to `main` does not update it by itself. To build for that address:
+
+```
+NEXT_PUBLIC_BASE_PATH=/portfolio_ NEXT_PUBLIC_SITE_URL=https://metawee200502-coder.github.io/portfolio_ npm run build
+```
+
+Then replace the contents of the `gh-pages` branch with `out/`, keeping the empty `.nojekyll` file.
+
 ## Before publishing
 
 1. `src/data/site.ts` holds the name and `contact.email`. Add `links` or a `resume` file if you have them. Items left as `null` stay hidden.

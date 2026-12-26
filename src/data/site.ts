@@ -8,7 +8,7 @@ export const site = {
   title: "BLUE NOIR | Personal Developer Portfolio",
   description:
     "BLUE NOIR — Personal Developer Portfolio. Exploring the intersection of thoughtful design and technology through web and mobile applications.",
-  /** Set NEXT_PUBLIC_SITE_URL to the real domain before publishing. */
+  /** Set NEXT_PUBLIC_SITE_URL to the full address, including any folder, before publishing. */
   url: host ?? "http://localhost:3000",
 };
 

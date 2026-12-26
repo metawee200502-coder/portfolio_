@@ -4,6 +4,10 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef } from "react";
 import styles from "./motion.module.css";
 
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+/** The address as the site knows it: no hosting folder and no slash at the end. */
+const route = (path: string) => (path.startsWith(base) ? path.slice(base.length) : path).replace(/\/$/, "") || "/";
+
 const root = () => document.documentElement;
 const animated = () => root().classList.contains("motion");
 
@@ -40,14 +44,14 @@ function usePageTurn(pathname: string, curtain: React.RefObject<HTMLDivElement |
       const link = (event.target as Element).closest?.("a");
       const sheet = curtain.current;
       if (!link || !sheet || !animated() || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      if (link.origin !== location.origin || link.target || link.hasAttribute("download") || link.pathname === location.pathname) return;
+      if (link.origin !== location.origin || link.target || link.hasAttribute("download") || route(link.pathname) === route(location.pathname)) return;
       // Next's Link leaves the navigation to us once the default is prevented.
       event.preventDefault();
       if (turning.current) return;
       turning.current = true;
-      sheet.firstElementChild!.textContent = labels[link.pathname] ?? "";
+      sheet.firstElementChild!.textContent = labels[route(link.pathname)] ?? "";
       sheet.dataset.state = "closing";
-      const href = link.pathname + link.search + link.hash;
+      const href = route(link.pathname) + link.search + link.hash;
       timers = [
         setTimeout(() => router.push(href), 820),
         // Never leave the curtain down if a page fails to load.

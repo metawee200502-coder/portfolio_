@@ -288,7 +288,8 @@ export const projects: Project[] = [
       },
     ],
     galleryNote: "Screens from the Canva design. This is a student concept for The Scenery Vintage Farm, not its official website. The interface is in Thai.",
-    links: [{ kind: "canva", href: "https://canva.link/ynqlt28ak70dm9d" }],
+    // The Canva file is not linked yet: its last pages show classmates' names and signatures.
+    links: [],
   },
   {
     id: "healthcare-clinic",

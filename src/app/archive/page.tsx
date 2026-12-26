@@ -33,7 +33,7 @@ export default function ArchivePage() {
         <div className="wrap">
           <Title id="references" style={{ marginBottom: "2.5rem" }}>Project references</Title>
           <ul className={styles.rows}>
-            {projects.map((project) => (
+            {projects.filter((project) => project.links.length > 0).map((project) => (
               <li key={project.id}>
                 <h3>{project.name}</h3>
                 <div className={styles.links}>

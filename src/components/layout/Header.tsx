@@ -7,7 +7,7 @@ import { navigation, site } from "@/data/site";
 import styles from "./layout.module.css";
 
 export function Header() {
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/(.)\/$/, "$1");
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
 
