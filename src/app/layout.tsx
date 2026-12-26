@@ -8,10 +8,9 @@ import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { MotionLayer } from "@/components/motion/MotionLayer";
 import { MidnightRadio } from "@/components/radio/MidnightRadio";
+import { shareImage } from "@/lib/metadata";
 import { projects } from "@/data/projects";
 import { navigation, owner, site } from "@/data/site";
-
-const shareImage = { url: "/images/og.jpg", width: 1200, height: 630, alt: "A grand hotel at night in wine red, with lit windows, titled Metawee Maithong" };
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
