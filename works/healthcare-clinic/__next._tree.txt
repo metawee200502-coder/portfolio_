@@ -1,7 +1,7 @@
 :HL["/portfolio_/_next/static/chunks/0iq1rybxmnbzg.css","style"]
 :HC["/",""]
-:HL["/portfolio_/_next/static/chunks/0_518752p8ngs.css","style"]
+:HL["/portfolio_/_next/static/chunks/3bm53jl9__9zp.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"healthcare-clinic","s":[]},"h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"works","h":262240,"c":"$Q2"}]]
-0:{"b":"Tt-NHCqZ4ha4pl8C2khCa","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"CIt6LZ3bYJigOu0IXoj49","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
