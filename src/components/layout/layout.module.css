@@ -14,16 +14,16 @@
 .footer li a { display: inline-block; padding-block: 0.6rem; transition: color 0.3s; }
 .footer li a:hover { color: var(--ivory); }
 
-/* On phones and tablets the header stays, and gains a backing once the page moves under it. */
-@media (max-width: 59.99rem) and (scripting: enabled) {
-  .header { position: fixed; transition: background-color 0.4s; }
-  .header[data-scrolled="true"] { background: rgb(16 25 35 / 0.985); }
+/* On phones and tablets the header stays. iPhone Safari shows the page behind the clock and fills that strip
+   with the background colour of a fixed header, so the colour must be opaque and there from the start. */
+@media (max-width: 59.99rem) {
+  .header { position: fixed; background-color: var(--deep); box-shadow: 0 -4rem var(--deep), 0 -8rem var(--deep); }
 }
 @media (min-width: 52rem) { .toggle { display: none; } }
 @media (max-width: 51.99rem) {
   .header[data-open="true"] { position: fixed; border-color: transparent; }
   .nav { display: none; }
-  .header[data-open="true"] .nav { display: flex; position: fixed; inset: 0; background: var(--deep); padding: calc(var(--header) + 1.5rem) var(--gutter) 6rem; overflow-y: auto; }
+  .header[data-open="true"] .nav { display: flex; position: fixed; inset: 0; background: var(--deep); box-shadow: 0 0 0 8rem var(--deep); padding: calc(var(--header) + 1.5rem) var(--gutter) 6rem; overflow-y: auto; }
   .nav ul { flex-direction: column; gap: 0; width: 100%; }
   .nav a { font: 400 2.1rem/1.2 var(--serif); padding-block: 1rem; border-bottom: 1px solid var(--line); color: var(--ivory); }
   .nav a[aria-current] { box-shadow: none; color: var(--silver); }

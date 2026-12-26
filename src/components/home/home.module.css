@@ -62,12 +62,12 @@
 }
 /* Narrow screens: the hotel comes first, sized so all seven lit rooms fit, and the text follows below it. */
 @media (max-width: 59.99rem) {
-  .hero { --scene-w: max(100vw, min(215vw, 75rem, 178svh)); --scene-h: calc(var(--scene-w) * 9 / 16); display: flex; flex-direction: column; height: auto; overflow: clip; background: var(--deep); }
+  .hero { --scene-w: max(100vw, min(215vw, 75rem, 178svh)); --scene-h: calc(var(--scene-w) * 9 / 16); --drop: 2.5rem; padding-top: var(--drop); display: flex; flex-direction: column; height: auto; overflow: clip; background: var(--deep); }
   .scene { position: relative; right: auto; bottom: auto; flex: none; margin-left: max(100vw - var(--scene-w), 50vw - var(--scene-w) * 0.72); }
-  .hero::before { content: ""; position: absolute; inset: calc(var(--scene-h) * 0.84) 0 0; z-index: 1; background: linear-gradient(transparent, var(--deep) calc(var(--scene-h) * 0.12)); }
+  .hero::before { content: ""; position: absolute; inset: calc(var(--drop) + var(--scene-h) * 0.84) 0 0; z-index: 1; background: linear-gradient(transparent, var(--deep) calc(var(--scene-h) * 0.12)); }
   .sky { position: relative; flex: none; height: var(--scene-h); margin-top: calc(var(--scene-h) * -1); }
   /* The hotel and its sky stay where they are while the text slides up over them. */
-  :global(.motion) .scene, :global(.motion) .sky { position: sticky; top: 0; }
+  :global(.motion) .scene, :global(.motion) .sky { position: sticky; top: var(--drop); }
   .sky s:nth-of-type(n + 16) { display: none; }
   /* A finger needs more room than the window itself. The areas are as large as they can be without touching. */
   .window i { position: absolute; inset: -22% -62%; }
