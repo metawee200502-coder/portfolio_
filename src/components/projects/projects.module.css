@@ -14,22 +14,19 @@
 .wideStage > div { border-radius: 6px; }
 .wideStage > div > img { width: 100%; border-radius: 6px; border: 1px solid var(--line); transition: filter 0.6s var(--ease); filter: brightness(0.86); }
 .overlay { position: absolute; right: clamp(1rem, 4%, 3rem); bottom: -2rem; width: 17%; min-width: 74px; border-radius: 10px; border: 1px solid var(--line-strong); box-shadow: 0 14px 34px rgb(5 9 14 / 0.45); }
-/* Three phones in a frame. The middle one hangs past the bottom edge, like the phone on the wide covers. */
-.phoneStage { --frame: clamp(17rem, 34vw, 31rem); --phone: calc((var(--frame) - 4.7rem) * 0.45); display: grid; grid-template: 100% / repeat(3, minmax(0, var(--phone))); column-gap: 0.6rem; justify-content: space-evenly; align-items: start; padding: 0.75rem 0.75rem 0; height: var(--frame); overflow: visible; background: var(--navy); border: 1px solid var(--line); border-radius: 6px; }
-.phoneStage img { width: 100%; border-radius: 10px; border: 1px solid var(--line-strong); transition: filter 0.6s var(--ease); filter: brightness(0.9); }
-.phoneStage img:nth-child(2) { align-self: end; margin-bottom: -2rem; box-shadow: 0 14px 34px rgb(5 9 14 / 0.45); }
-/* The phone tucks back in while the role card is over it. */
-.stage .phoneStage img:nth-child(2) { transition: scale 1.9s var(--ease), filter 0.6s, translate 0.75s var(--ease); }
-.stage:has(.key[data-open="true"]) .phoneStage img:nth-child(2) { translate: 0 -2.6rem; }
-.phoneStage img:nth-child(3) { margin-top: 1.1rem; }
+/* Three phones in a frame, sized so the lowest one only just passes the bottom edge and is never cut. */
+.phoneStage { --frame: clamp(17rem, 34vw, 31rem); --top: clamp(1.4rem, 3.5vw, 3rem); display: grid; grid-template-columns: repeat(3, minmax(0, calc((var(--frame) - var(--top) - 1.7rem) * 0.45))); justify-content: space-evenly; gap: clamp(0.6rem, 1.6vw, 1.4rem); align-items: start; padding: var(--top) clamp(1rem, 3.5vw, 3rem) 0; height: var(--frame); overflow: visible; background: var(--navy); border: 1px solid var(--line); border-radius: 6px; }
 .phoneStage::after { visibility: hidden; }
 .card:hover .phoneStage::after { visibility: visible; }
-.phoneStage[data-large] { --frame: clamp(20rem, 52vw, 44rem); --phone: calc((var(--frame) - 4rem) * 0.42); padding-top: clamp(1.4rem, 3.5vw, 3rem); }
-.card[data-layout="phones"] .cardText { margin-top: 1.4rem; }
-/* The same idea in the archive list, with the outer two hanging. */
-.phoneThumb { display: grid; grid-template: 100% / repeat(3, 24.5%); justify-content: space-evenly; aspect-ratio: 16 / 10; width: 100%; background: var(--navy); border: 1px solid var(--line); border-radius: 6px; }
-.list .phoneThumb img { align-self: end; margin-bottom: -28%; border-radius: clamp(5px, 2.4vw, 9px); border-color: var(--line-strong); box-shadow: 0 10px 24px rgb(5 9 14 / 0.4); }
-.list .phoneThumb img:nth-child(2) { align-self: start; margin: 20% 0 0; }
+.phoneStage img { width: 100%; border-radius: 10px; border: 1px solid var(--line-strong); transition: filter 0.6s var(--ease); filter: brightness(0.9); }
+.phoneStage img:nth-child(2) { margin-top: 2.6rem; }
+.phoneStage img:nth-child(3) { margin-top: 1.1rem; }
+.phoneStage[data-large] { --frame: clamp(20rem, 52vw, 44rem); padding-inline: clamp(1rem, 14vw - 3rem, 12rem); gap: clamp(0.7rem, 3vw, 2.75rem); }
+.card[data-layout="phones"] .cardText { margin-top: 0.8rem; }
+/* The same idea in the archive list. */
+.phoneThumb { display: grid; grid-template: 100% / repeat(3, 25.6%); min-height: 0; justify-content: space-evenly; align-items: start; aspect-ratio: 16 / 10; width: 100%; background: var(--navy); border: 1px solid var(--line); border-radius: 6px; }
+.list .phoneThumb img { margin-top: 36%; border-radius: clamp(5px, 2.4vw, 9px); border-color: var(--line-strong); }
+.list .phoneThumb img:nth-child(2) { margin-top: 21%; }
 .card:hover .wideStage > div > img, .card:hover .phoneStage img, .phoneStage[data-large] img { filter: none; }
 
 /* Room key */
@@ -112,6 +109,10 @@
 }
 @media (min-width: 40rem) and (max-width: 59.99rem) { .phoneStage { --frame: 52vw; } }
 @media (max-width: 59.99rem) {
+  /* The role button sits on the edge of the frame, clear of the phone above it. */
+  .card[data-layout="phones"] .keyBox { bottom: -1.4rem; }
+  .card[data-layout="phones"] .keyButton { bottom: 0.2rem; }
+  .card[data-layout="phones"] .cardText { margin-top: 1.4rem; }
   .key { padding-top: 1.1rem; font-size: 0.85rem; }
   .key::before { left: auto; right: 1.2rem; }
   .key strong { font-size: 2rem; }
@@ -119,7 +120,7 @@
 }
 @media (max-width: 23.99rem) { .card[data-layout="phones"] .keyButton { left: 1rem; padding-inline: 0.6rem; } }
 @media (max-width: 39.99rem) {
-  .phoneThumb { margin-bottom: 1.4rem; }
+  .phoneThumb { margin-bottom: 0.5rem; }
   .stage:has(.wideStage):has(.key[data-open="true"]) { min-height: 25rem; }
   .meta div { grid-template-columns: 1fr; gap: 0.1rem; }
   .courses, .courses tbody, .courses tr, .courses td, .courses tbody th { display: block; }
