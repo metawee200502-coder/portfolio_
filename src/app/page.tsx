@@ -37,6 +37,7 @@ export default function HomePage() {
           </div>
         </div>
         <HotelScene />
+        <p className={`wrap ${styles.hint}`}>Each lit room opens a project.</p>
         <NightSky />
       </section>
 

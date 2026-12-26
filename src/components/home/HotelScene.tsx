@@ -25,6 +25,7 @@ export function HotelScene() {
             className={styles.window}
             style={{ left: `${windows[index][0]}%`, top: `${windows[index][1]}%`, "--order": index } as React.CSSProperties}
           >
+            <i aria-hidden="true" />
             <span>{project.name}</span>
           </Link>
         ))}

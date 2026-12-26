@@ -8,7 +8,7 @@
 .sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; display: none; }
 :global(.motion) .sky { display: block; }
 .sky s { position: absolute; width: 2px; height: 2px; border-radius: 50%; background: var(--ivory); animation: twinkle ease-in-out infinite; }
-.sky u { position: absolute; left: -60%; bottom: 2%; width: 160%; height: 34%; background: radial-gradient(closest-side, rgb(182 196 212 / 0.3), transparent) 0 50% / 45% 100%, radial-gradient(closest-side, rgb(182 196 212 / 0.22), transparent) 60% 70% / 38% 70%; animation: mist 34s linear infinite alternate; }
+.sky u { position: absolute; left: -60%; bottom: 2%; width: 160%; height: 34%; background: radial-gradient(closest-side, rgb(182 196 212 / 0.3), transparent) 0 50% / 45% 100% repeat-x, radial-gradient(closest-side, rgb(182 196 212 / 0.22), transparent) 60% 70% / 38% 70% repeat-x; animation: mist 34s linear infinite alternate; }
 .sky u + u { bottom: 14%; height: 26%; opacity: 0.7; animation-duration: 52s; animation-direction: alternate-reverse; }
 @keyframes twinkle { 50% { opacity: 0.12; } }
 @keyframes mist { to { transform: translateX(36%); } }
@@ -27,11 +27,13 @@
 @keyframes lights-on { from { opacity: 1; } to { opacity: 0; } }
 @keyframes glow-on { from { opacity: 0; } }
 
-.copy { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: center; pointer-events: none; padding-block: var(--header) 5rem; }
+.copy { position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; pointer-events: none; padding-block: var(--header) 5rem; }
 .copy > * { pointer-events: auto; }
 .copy h1 { font-size: clamp(2.6rem, 4.35vw, 5rem); max-width: 7.7em; }
 .copy p { max-width: 25rem; margin-top: 1.6rem; color: #d3d0c9; font-size: 1.1rem; }
 .copy .heroActions { margin-top: 2.3rem; }
+
+.hint { display: none; }
 
 .intro { display: grid; gap: 2.5rem clamp(2rem, 8vw, 8rem); }
 .statement { font: 400 clamp(1.6rem, 3vw, 2.55rem)/1.35 var(--serif); color: var(--ivory); max-width: 24em; text-wrap: pretty; }
@@ -59,14 +61,19 @@
   .intro { grid-template-columns: 1.6fr 1fr; align-items: end; }
   .about { grid-template-columns: 1fr 1.25fr; }
 }
+/* Narrow screens: the hotel comes first, sized so all seven lit rooms fit, and the text follows below it. */
 @media (max-width: 59.99rem) {
+  .hero { --scene-w: max(100vw, min(215vw, 75rem, 178svh)); --scene-h: calc(var(--scene-w) * 9 / 16); display: flex; flex-direction: column; height: auto; background: var(--deep); }
+  .scene { position: relative; right: auto; bottom: auto; flex: none; left: max(100vw - var(--scene-w), 50vw - var(--scene-w) * 0.72); }
+  .hero::before { content: ""; position: absolute; inset: calc(var(--scene-h) * 0.74) 0 0; z-index: 1; pointer-events: none; background: linear-gradient(transparent, var(--deep) calc(var(--scene-h) * 0.2)); }
+  .sky { bottom: auto; height: var(--scene-h); }
   .sky s:nth-of-type(n + 16) { display: none; }
-  .scene { right: auto; left: calc(var(--scene-w) * -0.435); }
-  .copy { justify-content: flex-end; padding-bottom: 5.5rem; }
-  .hero::before { content: ""; position: absolute; inset: auto 0 0; height: 72%; z-index: 1; pointer-events: none; background: linear-gradient(transparent, rgb(16 25 35 / 0.86) 42%, var(--deep)); }
-  .copy h1 { font-size: clamp(2.35rem, 9.4vw, 4rem); max-width: 9.2em; }
+  /* A finger needs more room than the window itself. The areas are as large as they can be without touching. */
+  .window i { position: absolute; inset: -22% -62%; }
+  .window:active::after { opacity: 1; background: radial-gradient(closest-side, rgb(246 226 186 / 0.75), rgb(238 214 168 / 0.22) 50%, transparent); }
+  .hint { display: block; order: 1; position: relative; z-index: 2; margin-top: calc(var(--scene-h) * -0.19); text-align: center; font-size: 0.875rem; color: var(--ivory); }
+  .copy { order: 2; height: auto; padding-block: 1.9rem 5.5rem; }
+  .copy h1 { font-size: clamp(2.2rem, 9.2vw, 4rem); max-width: 9.2em; }
   .copy p { margin-top: 1rem; font-size: 1rem; }
   .copy .heroActions { margin-top: 1.6rem; }
 }
-@media (min-width: 40rem) and (max-width: 59.99rem) { .scene { left: calc(var(--scene-w) * -0.3); } }
-@media (max-width: 59.99rem) and (min-aspect-ratio: 1/1) { .scene { left: auto; right: 0; } }
