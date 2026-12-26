@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { navigation, site } from "@/data/site";
+import { navigation, owner } from "@/data/site";
 import styles from "./layout.module.css";
 
 export function Header() {
@@ -33,7 +33,7 @@ export function Header() {
   return (
     <header className={styles.header} data-open={open}>
       <div className={`wrap ${styles.bar}`}>
-        <Link href="/" className={styles.brand} onClick={() => setOpen(false)}>{site.name}</Link>
+        <Link href="/" className={styles.brand} onClick={() => setOpen(false)}>{owner.name}</Link>
         <button ref={toggle} type="button" className={styles.toggle} aria-expanded={open} aria-controls="site-nav" onClick={() => setOpen(!open)}>
           {open ? "Close" : "Menu"}
         </button>

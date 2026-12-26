@@ -22,7 +22,7 @@ export default function AboutPage() {
       <header className={`wrap page-head ${styles.profile}`} data-reveal>
         <Image className="veil" src="/images/portrait.webp" alt={`Portrait of ${owner.name}`} width={960} height={1200} sizes="(max-width: 60rem) 18rem, 400px" preload />
         <Title as="h1">I design interfaces, then build them.</Title>
-        <p className="lead">I’m {owner.name} (<span lang="th">{owner.nameThai}</span>), a developer interested in building digital experiences through thoughtful design and practical technology.</p>
+        <p className="lead">I’m {owner.name}, a developer interested in building digital experiences through thoughtful design and practical technology.</p>
       </header>
 
       <Block id="profile" title="Developer profile">

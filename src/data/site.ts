@@ -5,6 +5,8 @@ const host =
 
 export const site = {
   name: "BLUE NOIR",
+  /** The word on the lobby doors when the site opens, and on the curtain on the way home. */
+  opening: "PORTFOLIO",
   title: "BLUE NOIR | Personal Developer Portfolio",
   description:
     "BLUE NOIR — Personal Developer Portfolio. Exploring the intersection of thoughtful design and technology through web and mobile applications.",
@@ -12,7 +14,7 @@ export const site = {
   url: host ?? "http://localhost:3000",
 };
 
-export const owner = { name: "Metawee Maithong", nameThai: "เมธาวี ไหมทอง" };
+export const owner = { name: "Metawee Maithong" };
 
 /** Leave a value as null until it is confirmed. The pages adapt on their own. */
 export const contact: {

@@ -79,7 +79,7 @@ export default function HomePage() {
           </div>
           <div className={styles.aboutText}>
             <Title id="about">Design and code, by the same hand</Title>
-            <p className={styles.name}>{owner.name} <span lang="th">{owner.nameThai}</span></p>
+            <p className={styles.name}>{owner.name}</p>
             <p className="lead">I’m interested in building digital experiences through thoughtful design and practical technology. In most of my projects I worked on both the interface design and the frontend.</p>
             <Link href="/about" className="link">More about me</Link>
           </div>

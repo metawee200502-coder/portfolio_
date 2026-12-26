@@ -26,7 +26,7 @@ export const viewport: Viewport = { themeColor: "#101923", colorScheme: "dark" }
 
 /** Names shown on the curtain between pages. */
 const labels = Object.fromEntries([
-  ["/", site.name],
+  ["/", site.opening],
   ...navigation.map(({ href, label }) => [href, label]),
   ...projects.map(({ id, name }) => [`/works/${id}`, name]),
 ]);
@@ -47,7 +47,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" tabIndex={-1} style={{ outline: "none" }}>{children}</main>
         <Footer />
         <MidnightRadio />
-        <MotionLayer labels={labels} name={site.name} owner={owner.name} />
+        <MotionLayer labels={labels} name={site.opening} owner={owner.name} />
       </body>
     </html>
   );

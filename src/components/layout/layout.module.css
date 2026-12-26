@@ -1,6 +1,6 @@
 .header { position: absolute; inset: 0 0 auto; z-index: 40; color: var(--ivory); border-bottom: 1px solid var(--line); }
 .bar { display: flex; align-items: center; justify-content: space-between; height: var(--header); }
-.brand { font: 500 1.2rem/1 var(--serif); letter-spacing: 0.08em; padding-block: 0.8rem; position: relative; z-index: 2; }
+.brand { font: 500 1.25rem/1 var(--serif); letter-spacing: 0.02em; white-space: nowrap; padding-block: 0.8rem; position: relative; z-index: 2; }
 .toggle { background: none; border: 0; cursor: pointer; padding: 0.75rem 0 0.75rem 1rem; min-height: 44px; position: relative; z-index: 2; font-size: 0.95rem; }
 .nav ul { display: flex; gap: clamp(1.25rem, 2.6vw, 2.5rem); }
 .nav a { display: block; padding-block: 0.7rem; font-size: 0.95rem; color: var(--silver); transition: color 0.3s; }
